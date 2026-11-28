@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>لوحة الإدارة — M Power Software</title>
+<style>
+:root{--navy:#0f2a4d;--or:#f28c28;--bg:#eef2f7;--ink:#1d2b3e;--mut:#6b7a90;--line:#e3e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+.top{background:var(--navy);color:#fff;height:60px;display:flex;align-items:center;gap:10px;padding:0 16px;position:sticky;top:0;z-index:5}
+.ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--or),#ffb35c);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.top b{font-size:17px}.top small{display:block;font-size:11px;color:#f6b26b}.grow{flex:1}
+.wrap{max-width:1300px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(15,42,77,.08);margin-bottom:12px}
+.btn{border:0;border-radius:10px;padding:9px 12px;font:800 13px Tahoma,sans-serif;cursor:pointer;white-space:nowrap}
+.b-or{background:var(--or);color:#fff}.b-navy{background:var(--navy);color:#fff}.b-ghost{background:#fff;border:1px solid #cfd8e6;color:var(--ink)}
+.b-g{background:linear-gradient(135deg,#b8861d,#f1cf6b);color:#3d2a00}.b-d{background:#e8eef8;color:#1f56b3}.b-x{background:#fde4e4;color:#b42323}.b-p{background:#e7f8ee;color:#1e7a45}.b-w{background:#1e9e57;color:#fff}
+.inp{width:100%;border:1px solid #cfd8e6;border-radius:10px;padding:11px;font:inherit;font-size:15px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:12px}
+.stat{background:#fff;border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 1px 3px rgba(15,42,77,.08)}
+.stat .b{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;flex:none}.stat .v{font-weight:900;font-size:17px}.stat .l{font-size:12px;color:var(--mut)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar .inp{max-width:340px}
+.chip{border:1px solid #cfd8e6;background:#fff;border-radius:20px;padding:7px 14px;font:700 13px Tahoma,sans-serif;cursor:pointer}.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pill{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-t{background:#fff3d6;color:#9a6400}.p-g{background:linear-gradient(135deg,#b8861d,#f1cf6b);color:#3d2a00}.p-r{background:#fde4e4;color:#b42323}.p-o{background:#e6e9ef;color:#56657a}
+table{width:100%;border-collapse:collapse}th{background:var(--navy);color:#fff;padding:10px 8px;text-align:right;font-weight:700;font-size:13px}td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.acts{display:flex;gap:5px;flex-wrap:wrap}.muted{color:var(--mut)}small.muted{font-size:12px}
+.login{max-width:400px;margin:50px auto}.err{color:#c62828;min-height:20px;margin:8px 0}
+.ov{position:fixed;inset:0;background:rgba(10,24,45,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}.md{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:420px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;z-index:30}
+.cards{display:none}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.tbl{display:none}.cards{display:block}.cust{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(15,42,77,.08)}.cust .r{display:flex;justify-content:space-between;align-items:center;gap:8px}.cust .acts{margin-top:10px}}
+.foot{text-align:center;color:#8a97ab;font-size:11px;margin:20px 0}
+</style></head><body>
+<div class="top"><div class="ic">M</div><div><b>لوحة الإدارة</b><small dir="ltr">M Power Software</small></div><div class="grow"></div><span id="who" style="font-size:12px;color:#c8d6ea"></span></div>
+<div class="wrap" id="app"></div>
+<div class="foot" dir="ltr">⚡ M Power Software — M Power POS Admin</div>
+<script>
+const C={url:'https://sceoyqqrxqpnbmsxqqon.supabase.co',key:'sb_publishable_MlWoRjVRBQn7FpPs4V76MA_bCvTeOPS',wa:'201041904120'};
+let SS=null,L=[],F={q:'',t:'all'};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),N=v=>Number(v)||0,f=n=>N(n).toLocaleString('en-US');
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3000);}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));}catch{}}
+async function req(path,{method='GET',body,auth=true}={}){const h={apikey:C.key};if(body!==undefined){h['Content-Type']='application/json';body=JSON.stringify(body);}
+  if(auth){await ensure();h.Authorization='Bearer '+SS.at;}const r=await fetch(C.url+path,{method,headers:h,body});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null;}catch{j=t;}
+  if(!r.ok){const e=new Error((j&&(j.msg||j.message||j.error_description||j.error))||('HTTP '+r.status));e.status=r.status;throw e;}return j;}
+function setS(j){SS={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(N(j.expires_in)||3600)*1000-60000,email:j.user&&j.user.email};ls('mpa_s',SS);}
+async function ensure(){if(SS&&Date.now()>SS.exp){const j=await req('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:SS.rt},auth:false});setS(j);}}
+const rpc=(fn,a={})=>req('/rest/v1/rpc/'+fn,{method:'POST',body:a});
+function loginView(msg=''){$('#who').textContent='';$('#app').innerHTML=`<form class="card login" id="lf"><h2 style="margin:0 0 6px">🔐 دخول الإدارة</h2><p class="muted" style="margin:0 0 6px">بإيميل M Power بتاعك</p>
+ <label>الإيميل</label><input class="inp" id="le" type="email" dir="ltr" required autocomplete="email"><label>كلمة السر</label><input class="inp" id="lp" type="password" required autocomplete="current-password">
+ <div class="err" id="lerr">${esc(msg)}</div><button class="btn b-or" style="width:100%;padding:13px;font-size:15px">دخول</button>
+ <button type="button" class="btn b-ghost" style="width:100%;margin-top:8px" id="lnew">✨ أول مرة؟ اعمل حساب الإدارة</button></form>`;
+ $('#lnew').onclick=async()=>{$('#lerr').textContent='';const e=$('#le').value.trim().toLowerCase(),p=$('#lp').value;if(!e||p.length<6)return $('#lerr').textContent='اكتب الإيميل وكلمة سر 6 حروف على الأقل';
+  try{let j=await req('/auth/v1/signup',{method:'POST',body:{email:e,password:p},auth:false});if(!j.access_token)j=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:e,password:p},auth:false});setS(j);await load();}
+  catch(x){$('#lerr').textContent=/already/i.test(x.message)?'الحساب موجود — دوس «دخول»':/confirm/i.test(x.message)?'افتح الإيميل وأكّد الحساب الأول':x.message;}};
+ $('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';try{const j=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('#le').value.trim().toLowerCase(),password:$('#lp').value},auth:false});setS(j);await load();}
+  catch(x){$('#lerr').textContent=/Invalid login/i.test(x.message)?'الإيميل أو كلمة السر غلط':/not_admin/.test(x.message)?'الإيميل ده مش إيميل الإدارة':x.message;}};}
+async function load(){try{L=await rpc('mp_admin_list');}catch(e){if(/not_admin/.test(e.message)){ls('mpa_s',null);SS=null;return loginView('الإيميل ده مش إيميل الإدارة');}if(e.status===401){ls('mpa_s',null);SS=null;return loginView('ادخل تاني');}return toast('⚠️ '+e.message);}
+  $('#who').textContent=SS.email||'';draw();}
+function st(a){if(a.plan==='gold')return'gold';if(a.plan==='off')return'off';return new Date(a.trial_ends)>Date.now()?'trial':'exp';}
+function left(a){const d=Math.ceil((new Date(a.trial_ends)-Date.now())/864e5);return d<=0?'0':d===1?'يوم':d===2?'يومين':d+' أيام';}
+function pill(a){const s=st(a);return s==='gold'?'<span class="pill p-g">⭐ جولد</span>':s==='off'?'<span class="pill p-o">⏸️ موقوف</span>':s==='trial'?`<span class="pill p-t">🎁 باقي ${left(a)}</span>`:'<span class="pill p-r">⛔ خلصت</span>';}
+function ago(t){if(!t)return'—';const m=(Date.now()-new Date(t))/6e4;if(m<60)return'من '+Math.max(1,Math.round(m))+' دقيقة';const h=m/60;if(h<24)return'من '+Math.round(h)+' ساعة';const d=Math.round(h/24);return d===1?'امبارح':'من '+d+' يوم';}
+function waC(a){const p=String(a.phone||'').replace(/\D/g,'').replace(/^0/,'20');return p?'https://wa.me/'+p:'';}
+function acts(a){const s=st(a),id=a.user_id;let h='';
+ if(s!=='gold')h+=`<button class="btn b-g" onclick="gold('${id}')">⭐ تفعيل جولد</button>`;
+ if(s==='trial'||s==='exp')h+=`<button class="btn b-p" onclick="extend('${id}')">+ مد التجربة</button>`;
+ if(a.device_id)h+=`<button class="btn b-d" onclick="act('${id}','unbind','فك الجهاز؟ العميل هيقدر يدخل من جهاز تاني')">📱 فك الجهاز</button>`;
+ h+=s==='off'?`<button class="btn b-p" onclick="act('${id}','on','ترجّع تشغيل الحساب؟')">▶️ تشغيل</button>`:`<button class="btn b-x" onclick="act('${id}','off','إيقاف الحساب؟ البرنامج هيقف عنده')">⏸️ إيقاف</button>`;
+ if(waC(a))h+=`<a class="btn b-w" style="text-decoration:none" target="_blank" href="${waC(a)}">💬</a>`;return h;}
+function draw(){const q=F.q.toLowerCase(),c={all:L.length,trial:0,gold:0,exp:0,off:0};let rev=0;for(const a of L){c[st(a)]++;rev+=N(a.paid);}
+ const R=L.filter(a=>(F.t==='all'||st(a)===F.t)&&(!q||[a.email,a.shop,a.phone].join(' ').toLowerCase().includes(q)));
+ $('#app').innerHTML=`<div class="stats">${[['#1f56b3','👥',c.all,'كل العملاء'],['#f28c28','🎁',c.trial,'في التجربة'],['#c99a2e','⭐',c.gold,'جولد'],['#d64545','⛔',c.exp,'تجربة خلصت'],['#1e9e57','💵',f(rev)+' ج','الإيرادات']].map(([k,i,v,l])=>`<div class="stat"><div class="b" style="background:${k}">${i}</div><div><div class="v">${v}</div><div class="l">${l}</div></div></div>`).join('')}</div>
+ <div class="bar"><input class="inp" id="q" placeholder="🔍 ابحث بالإيميل أو اسم المحل أو الموبايل" value="${esc(F.q)}">${[['all','الكل'],['trial','🎁 تجريبي'],['gold','⭐ جولد'],['exp','⛔ خلصت'],['off','⏸️ موقوف']].map(([k,t])=>`<button class="chip ${F.t===k?'on':''}" onclick="F.t='${k}';draw()">${t}</button>`).join('')}<div class="grow"></div><button class="btn b-ghost" onclick="load()">🔄 تحديث</button><button class="btn b-ghost" onclick="ls('mpa_s',null);SS=null;loginView()">🚪 خروج</button></div>
+ ${!R.length?'<div class="card muted" style="text-align:center;padding:30px">مفيش عملاء هنا لسه</div>':`
+ <div class="card tbl" style="padding:0;overflow:auto"><table><thead><tr><th>المحل</th><th>الإيميل</th><th>الموبايل</th><th>النسخة</th><th>الجهاز</th><th>آخر باك اب</th><th>إجراءات</th></tr></thead><tbody>
+ ${R.map(a=>`<tr><td><b>${esc(a.shop||'—')}</b><br><small class="muted">سجّل ${ago(a.created_at)}${a.plan==='gold'&&a.paid?' · دفع '+f(a.paid)+' ج':''}</small>${a.note?`<br><small class="muted">📝 ${esc(a.note)}</small>`:''}</td><td dir="ltr" style="text-align:right">${esc(a.email)}</td><td>${esc(a.phone||'—')}</td><td>${pill(a)}</td><td>${esc(a.device_name||'—')}<br><small class="muted">${a.device_seen?ago(a.device_seen):''}</small></td><td>${a.last_backup?'☁️ '+ago(a.last_backup):'—'}</td><td><div class="acts">${acts(a)}<button class="btn b-ghost" onclick="note('${a.user_id}')">📝</button></div></td></tr>`).join('')}</tbody></table></div>
+ <div class="cards">${R.map(a=>`<div class="cust"><div class="r"><b>${esc(a.shop||'—')}</b>${pill(a)}</div><small class="muted" dir="ltr" style="display:block;text-align:right;margin-top:4px">${esc(a.email)} · ${esc(a.phone||'')}</small><small class="muted">${esc(a.device_name||'بدون جهاز')} · ☁️ ${a.last_backup?ago(a.last_backup):'لسه'}</small>${a.note?`<br><small class="muted">📝 ${esc(a.note)}</small>`:''}<div class="acts">${acts(a)}<button class="btn b-ghost" onclick="note('${a.user_id}')">📝</button></div></div>`).join('')}</div>`}`;
+ const qi=$('#q');qi.oninput=()=>{F.q=qi.value;const p=qi.selectionStart;draw();const n=$('#q');n.focus();n.setSelectionRange(p,p);};}
+const A=id=>L.find(x=>x.user_id===id);
+function modal(h){const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="md">${h}</div>`;d.onclick=e=>{if(e.target===d)d.remove();};document.body.appendChild(d);return d;}
+function gold(id){const a=A(id);const d=modal(`<div style="text-align:center;font-size:40px">⭐</div><h3 style="text-align:center;margin:4px 0 10px">تفعيل إمباور جولد</h3><div class="kv"><span>المحل</span><b>${esc(a.shop)}</b></div><div class="kv"><span>الإيميل</span><b dir="ltr">${esc(a.email)}</b></div>
+ <label>المبلغ المدفوع</label><input class="inp" id="gp" inputmode="decimal" value="1500"><label>طريقة الدفع</label><select class="inp" id="gm"><option>فودافون كاش</option><option>إنستاباي</option><option>تحويل بنكي</option><option>كاش</option><option>أخرى</option></select>
+ <button class="btn b-g" style="width:100%;padding:12px;margin-top:14px;font-size:15px" id="gy">✅ فعّل جولد مدى الحياة</button><button class="btn b-ghost" style="width:100%;margin-top:8px" onclick="this.closest('.ov').remove()">إلغاء</button>`);
+ d.querySelector('#gy').onclick=async()=>{try{await rpc('mp_admin_set',{p_user:id,p_action:'gold',p_paid:N(d.querySelector('#gp').value),p_method:d.querySelector('#gm').value});d.remove();toast('⭐ اتفعّل جولد');await load();
+  const p=waC(a);if(p)window.open(p+'?text='+encodeURIComponent('🎉 مبروك! إمباور جولد اتفعّل على حسابك ('+a.email+')\nافتح البرنامج وهتلاقي كل حاجة اتفتحت — مدى الحياة.\nشكراً لثقتك في M Power Software 🌹'),'_blank');}catch(e){toast('⚠️ '+e.message);}};}
+function extend(id){const d=modal(`<h3 style="margin:0 0 8px">+ مد التجربة</h3><label>عدد الأيام</label><input class="inp" id="ed" inputmode="numeric" value="3"><button class="btn b-p" style="width:100%;padding:12px;margin-top:12px" id="ey">مد التجربة</button><button class="btn b-ghost" style="width:100%;margin-top:8px" onclick="this.closest('.ov').remove()">إلغاء</button>`);
+ d.querySelector('#ey').onclick=async()=>{try{await rpc('mp_admin_set',{p_user:id,p_action:'extend',p_days:Math.max(1,N(d.querySelector('#ed').value))});d.remove();toast('✅ اتمدت التجربة');load();}catch(e){toast('⚠️ '+e.message);}};}
+function note(id){const a=A(id);const d=modal(`<h3 style="margin:0 0 8px">📝 ملاحظة</h3><textarea class="inp" id="nt" rows="3">${esc(a.note||'')}</textarea><button class="btn b-navy" style="width:100%;padding:12px;margin-top:12px" id="ny">حفظ</button>`);
+ d.querySelector('#ny').onclick=async()=>{try{await rpc('mp_admin_set',{p_user:id,p_action:'note',p_note:d.querySelector('#nt').value});d.remove();load();}catch(e){toast('⚠️ '+e.message);}};}
+function act(id,ac,msg){const d=modal(`<p style="font-size:15px;line-height:1.8">${msg}</p><button class="btn b-navy" style="width:100%;padding:12px" id="ay">تأكيد</button><button class="btn b-ghost" style="width:100%;margin-top:8px" onclick="this.closest('.ov').remove()">إلغاء</button>`);
+ d.querySelector('#ay').onclick=async()=>{try{await rpc('mp_admin_set',{p_user:id,p_action:ac});d.remove();toast('✅ تمام');load();}catch(e){toast('⚠️ '+e.message);}};}
+SS=ls('mpa_s');if(SS)load();else loginView();setInterval(()=>{if(SS&&!document.querySelector('.ov'))load();},60000);
+</script></body></html>
