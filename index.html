@@ -451,6 +451,43 @@ body.m-ret main{background:#fbe1e1}body.m-ret .card{background:#fff6f6;border-co
 .wh-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.wh-chips span{background:#e8f6f1;color:#0e5c4c;border-radius:20px;padding:3px 10px;font-size:13px}.wh-chips span.z{background:#f4f4f4;color:#999}
 .wh-sel{display:flex;align-items:center;gap:8px;margin:8px 0;background:#eef7f4;border:1px solid #bfe3d7;border-radius:10px;padding:6px 10px}.wh-sel span{white-space:nowrap;font-weight:700;color:#0e5c4c}.wh-sel select{flex:1;margin:0}
 .wh-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}.wh-tabs button{flex:0 0 auto;border:1px solid var(--line,#dde3ea);background:#fff;border-radius:10px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}.wh-tabs button.on{background:#0e7c66;color:#fff;border-color:#0e7c66}
+.py-rest{margin-top:6px;padding:8px 10px;border-radius:10px;background:#fff4e5;color:#8a4b00;font-size:15px}.py-rest b{font-size:18px}.py-rest.zero{background:#e7f7ee;color:#11733f}.py-rest.over{background:#fdecec;color:#b42318}
+.pay-mode{border:0;border-radius:12px;padding:9px 22px;font:inherit;font-weight:800;font-size:16px;color:#fff;cursor:pointer;min-width:120px;box-shadow:0 2px 6px rgba(0,0,0,.15)}.pay-mode.cash{background:#1e9e57}.pay-mode.credit{background:#e67e00}
+body.dsk .page-h{display:none}
+.dk{display:flex;gap:10px;align-items:stretch}.dk-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.dk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;background:#fff;border:1px solid var(--line,#dde3ea);border-radius:12px;padding:7px 10px}
+.dk-bar .btn{padding:7px 10px;font-size:13.5px;white-space:nowrap}.dk-bar .btn small{opacity:.7;font-size:11px}.dk-bar .wh-sel{margin:0;padding:3px 8px}.dk-bar .wh-sel select{height:34px;padding:2px 6px}.dk-bar .pay-mode{min-width:86px;padding:7px 12px;font-size:14px}.dk-sp{flex:1}
+.dk-seg{display:flex;background:#eef2f8;border-radius:10px;padding:3px;gap:2px}.dk-seg button{border:0;background:transparent;border-radius:8px;padding:6px 11px;font-size:13.5px;font:inherit;font-weight:700;cursor:pointer;color:var(--ink)}.dk-seg button.on{background:#0f2a4d;color:#fff}
+.dk-no{background:#f08c1a;color:#fff;border-radius:10px;padding:6px 12px;font-size:13px;white-space:nowrap}.dk-no b{font-size:17px;margin-inline-start:4px}.dk-no.ret{background:#c62828}.dk-no.pur{background:#1d7a45}
+.dk-who{border:2px solid #0f2a4d;background:#f3f6fb;border-radius:10px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}.dk-who:hover{background:#e6eefb}.dk-who small{font-size:12px;color:#5b6b82}.dk-who small.neg{color:#b42318}
+.dk-fld{display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap}.dk-fld .inp{height:34px;margin:0;width:120px}
+.dk-srch .inp{height:40px;margin:0;font-size:15px}
+.dk-tbl{background:#fff;border:2px solid #0f2a4d;border-radius:14px;overflow:auto;display:flex;flex-direction:column;min-height:220px}.dk-tbl.pur{border-color:#1d7a45}.dk-tbl.ret{border-color:#c62828}
+.dk-row{display:grid;min-width:0;grid-template-columns:40px 140px minmax(80px,1fr) 60px 140px 100px 100px 36px;gap:8px;align-items:center;padding:7px 12px;border-bottom:1px solid #e9eef5;font-size:15px}
+.dk-tbl.pur .dk-row{grid-template-columns:40px 132px minmax(60px,1fr) 55px 70px 90px 60px 90px 36px}
+.dk-head{position:sticky;top:0;z-index:2;background:#0f2a4d;color:#fff;font-size:13px;font-weight:700;padding:9px 12px}.dk-tbl.pur .dk-head{background:#1d7a45}.dk-tbl.ret .dk-head{background:#c62828}
+.dk-entry{position:sticky;top:37px;z-index:2;background:#fffaf0;border-bottom:2px dashed #f0b46a}.dk-plus{color:#c96a0a;font-weight:800;font-size:18px;text-align:center}
+.dk-in{height:36px;border:1px solid #cfd8e5;border-radius:8px;padding:0 8px;font:inherit;font-size:14px;width:100%;box-sizing:border-box;background:#fff}.dk-in.code{border:2px solid #f08c1a;font-weight:700}.dk-in.num{text-align:center}
+.dk-nm{position:relative;min-width:0}.dk-nm .pres{min-width:420px}
+#cartBox .dk-row:nth-child(even),#pcBox .dk-row:nth-child(even){background:#f8fafd}.dk-row.last{background:#fff4d6!important;box-shadow:inset -4px 0 0 #f0a020}
+.dk-code{font-family:Consolas,monospace;font-weight:700;color:#0f2a4d;font-size:14px;display:flex;align-items:center;gap:4px;min-width:0}.dk-code bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dk-cp{flex:0 0 auto;border:1px solid #cfd8e5;background:#fff;border-radius:6px;padding:0 4px;font-size:12px;line-height:22px;cursor:pointer}.dk-cp:hover{background:#eef4ff}.dk-name{min-width:0}.dk-name b{font-size:16px}
+.dk-row .cellinp{width:100%;height:34px;box-sizing:border-box;text-align:center}.dk-row .qty button{width:30px;height:30px}.dk-row .qty input{width:52px;height:32px}
+.dk-drw{width:34px;flex:0 0 34px;border:1px solid var(--line,#dde3ea);background:#fff;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 0;cursor:pointer;color:#0f2a4d;font:inherit}
+.dk-drw:not(.open)>span{writing-mode:vertical-rl;font-size:13px;font-weight:700;max-height:420px;overflow:hidden}.dk-drw:hover{background:#eef4ff}
+.dk-drw.open{width:260px;flex:0 0 260px;align-items:stretch;padding:10px;cursor:default;gap:10px;overflow:auto}.dk-drw.open .cust-btn{width:100%}
+.dk-close{align-self:flex-start;border:0;background:#eef2f8;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer;color:#0f2a4d}
+.dk-foot{position:sticky;bottom:0;z-index:7;margin-top:10px;background:#0f2a4d;color:#fff;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;padding:10px 18px;font-size:15px}.dk-foot.pur{background:#1d7a45}
+.dk-foot b{font-size:18px}.dk-foot label{display:flex;align-items:center;gap:8px}.dk-foot .inp{width:110px;height:36px;margin:0;color:#13233b}
+.dk-net{margin-inline-start:auto;background:#f08c1a;color:#0f2a4d;border-radius:10px;padding:4px 22px;font-weight:800}.dk-net b{font-size:28px}.dk-foot.pur .dk-net{background:#fff;color:#1d7a45}
+@media (max-width:980px){.dk-row{min-width:0;grid-template-columns:28px 112px minmax(90px,1fr) 46px 108px 76px 76px 30px;gap:6px;padding:6px 8px;font-size:14px}.dk-tbl.pur .dk-row{grid-template-columns:28px 118px minmax(90px,1fr) 44px 60px 74px 50px 76px 30px}
+.dk-name b{font-size:14.5px}.dk-code{font-size:12.5px}.dk-row .qty button{width:24px;height:26px}.dk-row .qty input{width:40px;height:28px}.dk-row .cellinp{height:30px;padding:2px}.dk-in{height:32px;font-size:13px;padding:0 5px}
+.dk-foot{gap:6px 16px;padding:8px 12px;font-size:14px}.dk-foot b{font-size:16px}.dk-foot .inp{width:84px;height:32px}.dk-net{padding:2px 14px}.dk-net b{font-size:22px}
+.dk-drw.open{width:250px;flex-basis:250px}.dk-bar{gap:5px;padding:6px 8px}.dk-bar .btn{padding:6px 8px;font-size:13px}.dk-seg button{padding:5px 8px;font-size:13px}.dk-fld .inp{width:104px}}
+.del-anim{display:flex;justify-content:center;margin:2px 0 10px}.del-anim svg{animation:dlShake 1.1s ease-in-out infinite}.del-anim .lid{transform-origin:46px 18px;animation:dlLid 1.1s ease-in-out infinite}
+@keyframes dlShake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}30%{transform:rotate(8deg)}45%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}75%{transform:rotate(0)}}
+@keyframes dlLid{0%,100%{transform:rotate(0)}20%,50%{transform:rotate(-24deg) translateY(-2px)}}
+.mp-pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 6px}.mp-pkc{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:2px solid #e6c46a;border-radius:16px;padding:14px 8px;background:#fff;text-decoration:none;color:#3d2a00}
+.mp-pkc .ic{font-size:28px}.mp-pkc b{font-size:15px}.mp-pkc .pr{font-size:30px;font-weight:900;color:#8a5f00}.mp-pkc .pr small{font-size:14px}.mp-pkc small{color:#7a6a40;font-size:11.5px;line-height:1.6}.mp-pkc.two{border-color:#f08c1a;background:#fff8ee}.mp-pkc .tag{position:absolute;top:-11px;background:#f08c1a;color:#fff;border-radius:20px;padding:1px 10px;font-size:11px;font-weight:700}.mp-pkc:hover{box-shadow:0 4px 14px rgba(138,95,0,.18)}
 </style>
 </head>
 <body>
@@ -468,7 +505,7 @@ body.m-ret main{background:#fbe1e1}body.m-ret .card{background:#fff6f6;border-co
   </header>
   <aside class="side" id="side">
     <nav id="nav"></nav>
-    <div class="side-foot"><div id="curUser" style="color:#f6b26b;font-weight:700;margin-bottom:6px"></div><button class="btn sm ghost" id="logoutBtn" onclick="logout()" style="color:#cfd9ea;border-color:#2c4a75;display:none;margin-bottom:8px">🚪 تسجيل خروج</button><br>إدارة الحسابات والمخازن<br><small>الإصدار 4.2</small><div class="emp-sig"><b dir="ltr">M Power Software</b><div>برنامج M Power POS</div><div dir="ltr">© M Power Software</div></div></div>
+    <div class="side-foot"><div id="curUser" style="color:#f6b26b;font-weight:700;margin-bottom:6px"></div><button class="btn sm ghost" id="logoutBtn" onclick="logout()" style="color:#cfd9ea;border-color:#2c4a75;display:none;margin-bottom:8px">🚪 تسجيل خروج</button><br>إدارة الحسابات والمخازن<br><small>الإصدار 5.0</small><div class="emp-sig"><b dir="ltr">M Power Software</b><div>برنامج M Power POS</div><div dir="ltr">© M Power Software</div></div></div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <main id="view"><div class="empty" style="padding:60px 20px;font-size:17px">⏳ جاري فتح البرنامج...<br><small style="color:#f28c28;font-weight:700" dir="ltr">M Power Software</small></div></main>
@@ -614,7 +651,7 @@ const AUD_NAME='pos_std_audit';
 // ================= سجل المراقبة (مين عمل إيه وإمتى) =================
 const AUD={skip:new Set(),db:null,snap:{}};
 const AUD_KIND={items:'صنف',customers:'عميل',suppliers:'مورد',invoices:'فاتورة بيع',purchases:'فاتورة مشتريات',ledger:'حساب',expenses:'خزينة',whmoves:'حركة مخزن'};
-const AUD_F={name:'الاسم',code:'الكود',barcode:'الباركود',buy:'سعر الشراء',retail:'سعر القطاعي',whole:'سعر الجملة',qty:'الرصيد',min:'حد الطلب',loc:'المكان',group:'المجموعة',unit:'الوحدة',partNo:'البارت نمبر',origin:'بلد المنشأ',active:'نشط',phone:'الموبايل',addr:'العنوان',cname:'العميل',sname:'المورد',date:'التاريخ',total:'الإجمالي',disc:'الخصم',net:'الصافي',paid:'المدفوع',rem:'المتبقي',amt:'المبلغ',cat:'البند',note:'البيان',lines:'الأصناف'};
+const AUD_F={name:'الاسم',code:'الكود',barcode:'الباركود',buy:'سعر الشراء',retail:'سعر القطاعي',whole:'سعر الجملة',qty:'الرصيد',min:'حد الطلب',loc:'المكان',group:'المجموعة',unit:'الوحدة',partNo:'رقم القطعة / الموديل',origin:'بلد المنشأ',active:'نشط',phone:'الموبايل',addr:'العنوان',cname:'العميل',sname:'المورد',date:'التاريخ',total:'الإجمالي',disc:'الخصم',net:'الصافي',paid:'المدفوع',rem:'المتبقي',amt:'المبلغ',cat:'البند',note:'البيان',lines:'الأصناف'};
 function audDB(){if(AUD.db)return AUD.db;return AUD.db=new Promise((res,rej)=>{const r=indexedDB.open(AUD_NAME,1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('log'))d.createObjectStore('log',{keyPath:'id'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 async function audit(act,kind,title,detail='',who,ex){try{const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:new Date().toISOString(),d:today(),tm:nowT(),user:who||curName()||'—',act,kind,title:String(title??''),detail:String(detail??'')};
   e.dev=devName()+' · '+syDev();if(ex)Object.assign(e,ex);const d=await audDB();await new Promise(r=>{const tx=d.transaction('log','readwrite');tx.objectStore('log').put(e);tx.oncomplete=r;tx.onerror=r;});syEnq([{s:'audit',i:e.id,d:e}]);}catch{}}
@@ -700,7 +737,9 @@ const SY_LS='pos_std_sync',SY_DBN='pos_std_sync_q';
 const SY={bulk:false,db:null,busy:false,timer:null,applying:false,pend:0,last:'',err:'',sharedJSON:''};
 const SY_STORES=['items','customers','suppliers','invoices','purchases','ledger','expenses','whmoves'];
 const SY_SHARED=['whs','nextMv','shop','phone','addr','footer','users','auth','defPtype','allowNeg','rcCode','rcPhone','rcBal','rcBar','rcUser','rcBig','rcCopies','nextInv','nextRet','nextPur','nextCode','partsRef','refRaw','lblDesigns','lblActive','labelPrice','labelShop','labelPriceType','labelMode','inqBuy','inqWhole','inqBar','inqEye','puAfter','puWhole','puRetail','puRound'];
-const syCfg=()=>{try{return JSON.parse(localStorage.getItem(SY_LS)||'null');}catch{return null;}};
+const syMP=()=>{try{return !!(MP&&MP.sess&&MP.sess.at&&MP.lic&&MP.lic.plan==='gold'&&!MP.lic.blocked&&N(MP.lic.max_dev||MP.lic.max_devices||1)>1);}catch(e){return false;}};
+let MP_SYF=false;const mpSyMarked=()=>{try{return MP_SYF||!!localStorage.getItem('mpsync_'+MP.sess.uid);}catch(e){return false;}};
+const syCfg=()=>{if(syMP()&&mpSyMarked())return{url:MPC.url,key:MPC.key,tok:MP.sess.at,exp:MP.sess.exp+60000,email:MP.sess.email,mp:true};try{return JSON.parse(localStorage.getItem(SY_LS)||'null');}catch{return null;}};
 const sySetCfg=c=>{try{c?localStorage.setItem(SY_LS,JSON.stringify(c)):localStorage.removeItem(SY_LS);}catch{}};
 const syOn=()=>{const c=syCfg();return !!(c&&c.url&&c.key&&c.tok);};
 function syDev(){let d;try{d=localStorage.getItem(SY_LS+'_dev');if(!d){d=Math.random().toString(36).slice(2,6).toUpperCase();localStorage.setItem(SY_LS+'_dev',d);}}catch{d='X';}return d;}
@@ -720,8 +759,8 @@ async function syFetch(path,body,auth=true){const c=syCfg();const h={'apikey':c.
   if(!r.ok){const e=new Error((j&&(j.message||j.msg||j.error_description||j.error))||('HTTP '+r.status));e.status=r.status;throw e;}return j;}
 async function syLogin(url,key,email,pass){const c={url:url.trim().replace(/\/+$/,''),key:key.trim(),email:email.trim()};sySetCfg(c);
   const j=await syFetch('/auth/v1/token?grant_type=password',{email:c.email,password:pass},false);c.tok=j.access_token;c.ref=j.refresh_token;c.exp=Date.now()+(N(j.expires_in)||3600)*1000;sySetCfg(c);return c;}
-async function syRefresh(){const c=syCfg();if(!c||!c.ref)throw new Error('لازم تسجل دخول للسيرفر تاني');const j=await syFetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:c.ref},false);c.tok=j.access_token;c.ref=j.refresh_token||c.ref;c.exp=Date.now()+(N(j.expires_in)||3600)*1000;sySetCfg(c);}
-async function syRpc(fn,body){const c=syCfg();if(c.exp&&Date.now()>c.exp-60000)await syRefresh();try{return await syFetch('/rest/v1/rpc/'+fn,body);}catch(e){if(e.status===401){await syRefresh();return await syFetch('/rest/v1/rpc/'+fn,body);}throw e;}}
+async function syRefresh(){if(syMP()){MP.sess.exp=0;await mpEnsureToken();return;}const c=syCfg();if(!c||!c.ref)throw new Error('لازم تسجل دخول للسيرفر تاني');const j=await syFetch('/auth/v1/token?grant_type=refresh_token',{refresh_token:c.ref},false);c.tok=j.access_token;c.ref=j.refresh_token||c.ref;c.exp=Date.now()+(N(j.expires_in)||3600)*1000;sySetCfg(c);}
+async function syRpc(fn,body){const c=syCfg();if(c&&c.mp)fn='mp_'+fn;if(c.exp&&Date.now()>c.exp-60000)await syRefresh();try{return await syFetch('/rest/v1/rpc/'+fn,body);}catch(e){if(e.status===401){await syRefresh();return await syFetch('/rest/v1/rpc/'+fn,body);}throw e;}}
 async function syPush(){for(let g=0;g<400;g++){const ops=await syTx('out','readonly',s=>s.getAll(null,300));if(!ops||!ops.length)break;
     await syRpc('push_ops',{ops:ops.map(o=>{const x={s:o.s,i:o.i,dev:o.dev};if(o.del)x.del=true;else x.d=o.d;if(o.qd!=null)x.qd=o.qd;return x;})});
     const last=ops[ops.length-1].k;await syTx('out','readwrite',s=>s.delete(IDBKeyRange.upperBound(last)));await syCount();syBadge();}}
@@ -819,14 +858,11 @@ function syCard(){const c=syCfg(),on=syOn();setTimeout(async()=>{try{const r=awa
   return `<div class="card"><div class="sec-t">☁️ المزامنة مع السيرفر (كل الأجهزة تشوف نفس البيانات)</div>
   ${on?`<div class="kv"><span>الحالة</span><b class="${SY.err?'neg':'pos'}">${SY.err?'⚠️ '+esc(SY.err):navigator.onLine?'✅ متصل ومتزامن':'📴 أوفلاين — هيتزامن لما النت يرجع'}</b></div>
    <div class="kv"><span>تغييرات مستنية تتبعت</span><b>${f(SY.pend)}</b></div><div class="kv"><span>آخر مزامنة</span><b>${SY.last?esc(new Date(SY.last).toLocaleString('ar-EG')):'لسه'}</b></div>
-   <div class="kv"><span>السيرفر</span><b dir="ltr" style="font-size:12px">${esc(c.url)}</b></div><div class="kv"><span>الحساب</span><b dir="ltr">${esc(c.email)}</b></div><div class="kv"><span>كود الجهاز ده</span><b>${syDev()}</b></div>
+   <div class="kv"><span>السيرفر</span><b ${c.mp?'':'dir="ltr" style="font-size:12px"'}>${c.mp?'⚡ تلقائي على سيرفر M Power — أجهزة المحل كلها':esc(c.url)}</b></div><div class="kv"><span>الحساب</span><b dir="ltr">${esc(c.email)}</b></div><div class="kv"><span>كود الجهاز ده</span><b>${syDev()}</b></div>
    <div class="row-acts" style="margin-top:10px"><button class="btn pri" onclick="syRun().then(()=>pgSet('data'))">🔄 زامن دلوقتي</button><button class="btn navy" onclick="syCompare()">📊 قارن الجهاز بالسيرفر</button><button class="btn ghost" id="syResBtn" style="display:none" onclick="syUploadAll(true,true)">⏯️ كمّل الرفع من حيث وقف</button><button class="btn ghost" onclick="syDownloadAll()">⬇️ اسحب كل بيانات السيرفر</button>
-   <button class="btn ghost" onclick="confirmBox('ده هيخلي بيانات السيرفر وكل الأجهزة زي الجهاز ده بالظبط (اللي مش موجود هنا هيتمسح من الكل). استخدمه بس لو حمّلت ملف داتا جديد هنا.',()=>syUploadAll(true),'⬆️ استبدل بيانات السيرفر')">⬆️ استبدل بيانات السيرفر بالجهاز ده</button><button class="btn ghost" style="color:var(--red)" onclick="syDisconnect()">فصل</button></div>`
-  :`<div class="note">اربط كل أجهزة المحل بسيرفر واحد: أي فاتورة تتعمل على أي جهاز توصل لكل الأجهزة، ولو النت قاطع الفواتير بتتحفظ وتتبعت لوحدها أول ما يرجع. السيرفر <b>Supabase</b> مجاني.<br><b>خطوات التجهيز (مرة واحدة):</b><br>1) اعمل حساب على <b dir="ltr">supabase.com</b> واعمل مشروع جديد.<br>2) افتح <b>SQL Editor</b>، انسخ الكود اللي تحت والصقه ودوس <b>Run</b>.<br>3) من <b>Authentication ← Users ← Add user</b> اعمل إيميل وباسورد للمحل (علّم Auto confirm).<br>4) من <b>Project Settings ← API</b> انسخ <b dir="ltr">Project URL</b> و <b dir="ltr">anon public key</b> (أو Publishable key) وحطهم هنا.</div>
-   <details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">📋 كود السيرفر (SQL) — دوس هنا</summary><textarea class="inp" id="sySql" readonly dir="ltr" style="height:160px;font:12px monospace;margin-top:8px">${esc(sySQL())}</textarea><button class="btn sm ghost" style="margin-top:6px" onclick="copyText($('#sySql').value)">📋 انسخ الكود</button></details>
-   <div class="form"><div class="w2"><label>Project URL</label><input class="inp" id="syU" dir="ltr" placeholder="https://xxxx.supabase.co" value="${esc(c?.url||'')}"></div><div class="w2"><label>anon public key (أو Publishable key)</label><input class="inp" id="syK" dir="ltr" placeholder="eyJhbGciOi..." value="${esc(c?.key||'')}"></div>
-   <div><label>إيميل المحل</label><input class="inp" id="syE" dir="ltr" autocapitalize="off" value="${esc(c?.email||'')}"></div><div><label>باسورد المحل</label><input class="inp" id="syP" type="password" dir="ltr"></div></div>
-   <button class="btn pri" style="margin-top:10px" onclick="syConnect()">☁️ اربط الجهاز ده بالسيرفر</button>`}</div>`;}
+   <button class="btn ghost" onclick="confirmBox('ده هيخلي بيانات السيرفر وكل الأجهزة زي الجهاز ده بالظبط (اللي مش موجود هنا هيتمسح من الكل). استخدمه بس لو حمّلت ملف داتا جديد هنا.',()=>syUploadAll(true),'⬆️ استبدل بيانات السيرفر')">⬆️ استبدل بيانات السيرفر بالجهاز ده</button>${c.mp?'':'<button class="btn ghost" style="color:var(--red)" onclick="syDisconnect()">فصل</button>'}</div>`
+  :`<div class="note" style="line-height:1.9">☁️ <b>المزامنة بين أجهزة المحل</b> (موبايل + كمبيوتر على نفس الداتا) متاحة في <b>⭐ إمباور جولد</b>.<br>بعد التفعيل ادخل على الجهاز التاني بنفس الإيميل والباسورد، والبيانات تتزامن لوحدها — من غير أي إعدادات.</div>
+   ${MP.lic&&MP.lic.plan==='gold'?`<div class="note" style="margin-top:8px">الحساب ده مسموح له بجهاز واحد دلوقتي. لو عايز أكتر من جهاز كلّمنا.</div>`:''}<a class="btn green" style="margin-top:10px;text-decoration:none;display:inline-block" target="_blank" href="https://wa.me/${MPC.wa}?text=${encodeURIComponent('السلام عليكم 👋\nعايز أشغّل M Power POS على أكتر من جهاز\n📧 '+(MP.sess?.email||''))}">💬 كلمنا واتساب</a>`}</div>`;}
 
 let DV=0; // عدّاد تغيير البيانات (للكاش)
 async function save(store,o){DV++;abDirty();mpDirty();sySave(store,o,store==='items'?(AUD.snap.items?.get(o.id)?.qty??null):null);audSave(store,o);const a=S[store];const i=a.findIndex(x=>x.id===o.id);if(i<0)a.push(o);else a[i]=o;await DB.put(store,o);return o;}
@@ -1046,7 +1082,7 @@ function lblDate(){const d=new Date(),p=n=>String(n).padStart(2,'0');return p(d.
 let LSUP={v:-1,m:null};
 function lbSup(iid){if(LSUP.v!==DV||!LSUP.m){const m=new Map();for(const p of [...S.purchases].sort((a,b)=>(a.created||'').localeCompare(b.created||'')))for(const l of p.lines)if(l.iid&&p.sname)m.set(l.iid,p.sname);LSUP={v:DV,m};}return LSUP.m.get(iid)||'';}
 function lblData(it,price,sup){const code=String(it.barcode||it.code||'');const pr=price!=null&&price!==''&&N(price)>0?N(price):lbDefPrice(it);
-  return{shop:S.set.shop||'',name:it.name||'',barcode:code,code,price:f(pr)+' ج',date:lblDate(),supplier:sup!=null&&sup!==''?sup:lbSup(it.id),itemcode:it.code||'',loc:it.loc||''};}
+  return{shop:S.set.shop||'',name:it.name||'',barcode:code,code,price:f(pr)+' ج',date:lblDate(),supplier:sup||'',itemcode:it.code||'',loc:it.loc||''};}
 function lblRender(d,data,dpm=8,sel=null){const W=Math.round(d.w*dpm),H=Math.round(d.h*dpm),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';x.textBaseline='top';const boxes=[];
   for(const e of d.els){if(!e.on)continue;if(e.k==='price'&&S.set.labelPrice===false&&!sel)continue;
@@ -1443,8 +1479,10 @@ function modal(title,body,foot='',wide=false){
   const fi=$('#modalHost [autofocus]');if(fi)setTimeout(()=>fi.focus(),30);
 }
 function closeModal(){stopCam();$('#modalHost').innerHTML='';}
+const isDelMsg=(m,y)=>/حذف|احذف|مسح|امسح|شيل/.test(String(y||'')+' '+String(m||'').replace(/<[^>]+>/g,''));
 function confirmBox(msg,onYes,yes='تأكيد',cls='red'){
-  modal('تأكيد',`<p style="line-height:1.8">${msg}</p>`,`<button class="btn ${cls}" id="cfYes">${yes}</button><button class="btn ghost" onclick="closeModal()">إلغاء</button>`);
+  const del=isDelMsg(msg,yes);
+  modal(del?'⚠️ تأكيد الحذف':'تأكيد',`${del?`<div class="del-anim" aria-hidden="true"><svg viewBox="0 0 64 64" width="74" height="74"><circle cx="32" cy="32" r="30" fill="#fdecec"/><g class="lid"><rect x="18" y="16" width="28" height="5" rx="2.5" fill="#d64545"/><rect x="27" y="12" width="10" height="5" rx="2" fill="#d64545"/></g><path d="M21 24h22l-2 24a3 3 0 0 1-3 3H26a3 3 0 0 1-3-3z" fill="#e5484d"/><path d="M28 29v16M32 29v16M36 29v16" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>`:''}<p style="line-height:1.8${del?';text-align:center':''}">${msg}</p>`,`<button class="btn ${cls}" id="cfYes">${yes}</button><button class="btn ghost" onclick="closeModal()">إلغاء</button>`);
   $('#cfYes').onclick=async()=>{closeModal();await onYes();};
 }
 const val=id=>{const e=document.getElementById(id);return e?e.value.trim():'';};
@@ -1581,7 +1619,7 @@ const NAV=[['home','🏠','الرئيسية'],['pos','🛒','نقطة البيع
 const BOTTOM=[['home','🏠','الرئيسية'],['pos','🛒','نقطة البيع'],['inq','🔍','الاستعلامات'],['items','📦','الأصناف'],['invoices','🧾','الفواتير']];
 let CUR='home';
 function go(){
-  DV++;stopCam();closeModal();
+  DV++;stopCam();closeModal();document.body.classList.remove('dsk');
   let [p,arg]=(location.hash.slice(1)||'home').split('/');CUR=PAGES[p]?p:'home';
   if(!can(CUR)){toast('🔒 مش مسموح لك تفتح الصفحة دي — كلّم المدير');CUR='home';arg=undefined;}
   if(CUR!=='labels'&&CUR!=='purch')labelFrom='';
@@ -1618,15 +1656,112 @@ function pgHome(){
 let cart=newCart();
 function newCart(kind='sale'){return{kind,wh:(S.set&&S.set.posWh&&WHS().some(w=>w.id===S.set.posWh))?S.set.posWh:'main',lines:[],cid:null,ptype:(S.set&&S.set.defPtype)||'retail',disc:0,paid:null,note:'',refNo:null};}
 function totals(c=cart){const total=r2(c.lines.reduce((s,l)=>s+N(l.qty)*N(l.price),0));const disc=r2(c.disc);const net=r2(total-disc);const paid=c.paid==null?net:r2(c.paid);return{total,disc,net,paid,rem:r2(net-paid)};}
-function addToCart(it){
+// ================= شكل الكمبيوتر (نقطة البيع + المشتريات) =================
+const DSK_MQ=matchMedia('(min-width:760px) and (hover:hover) and (pointer:fine)');const isDesk=()=>DSK_MQ.matches;
+try{DSK_MQ.addEventListener('change',()=>{if(CUR==='pos'||CUR==='purch')go();});}catch(e){}
+let CART_LAST=null,PC_LAST=null;
+const NO_KEY={sale:'nextInv',return:'nextRet',pur:'nextPur'};
+const noList=k=>k==='pur'?S.purchases:S.invoices.filter(i=>i.kind===k);
+function nxtNo(k){let mx=0;for(const x of noList(k))if(N(x.no)>mx)mx=N(x.no);return Math.max(N(S.set[NO_KEY[k]]),mx+1);}
+function takeNo(k,res){const no=nxtNo(k);
+  if(res&&no!==res)setTimeout(()=>toast(`⚠️ رقم ${res} اتحفظ على جهاز تاني — الفاتورة دي اتحفظت برقم ${no}`,6000),600);S.set[NO_KEY[k]]=Math.max(N(S.set[NO_KEY[k]]),no+1);return no;}
+function reserveNo(){}
+async function syFresh(){try{if(!syOn()||!navigator.onLine)return;for(let i=0;i<30&&SY.busy;i++)await new Promise(r=>setTimeout(r,100));if(SY.busy)return;await Promise.race([syRun(),new Promise(r=>setTimeout(r,3000))]);}catch(e){}}
+let SHOWN_NO=null;
+function releaseNo(o,k){if(o&&o.resNo&&!o.editId&&N(S.set[NO_KEY[k]])===o.resNo+1){S.set[NO_KEY[k]]=o.resNo;saveSet();}}
+function curNo(){if(CUR==='purch')return pc.editId?pc.editNo:(pc.resNo||nxtNo('pur'));return cart.editId?cart.editNo:(cart.resNo||nxtNo(cart.kind));}
+function dkNoPaint(){const e=$('#dkNo b');if(e)e.textContent=curNo();}
+setInterval(()=>{try{dkNoPaint()}catch(e){}},3000);
+const DRAFT_K={c:'alg_draft_cart',p:'alg_draft_pc'};let DRAFT_OK=false;
+function draftSave(){if(!DRAFT_OK)return;try{localStorage.setItem(DRAFT_K.c,cart.lines.length||cart.editId?JSON.stringify(cart):'');localStorage.setItem(DRAFT_K.p,pc.lines.length||pc.editId?JSON.stringify(pc):'');}catch(e){}}
+function draftLoad(){if(DRAFT_OK)return;DRAFT_OK=true;try{const c=localStorage.getItem(DRAFT_K.c),p=localStorage.getItem(DRAFT_K.p);let n=0;
+  if(c){const o=JSON.parse(c);if(o&&Array.isArray(o.lines)&&(o.lines.length||o.editId)){cart=Object.assign(newCart(o.kind||'sale'),o);n+=o.lines.length;}}
+  if(p){const o=JSON.parse(p);if(o&&Array.isArray(o.lines)&&(o.lines.length||o.editId)){pc=Object.assign(newPC(),o);n+=o.lines.length;}}
+  if(n)setTimeout(()=>toast('↩️ رجّعتلك الفاتورة اللي كانت مفتوحة قبل ما البرنامج يتقفل',4500),300);}catch(e){}}
+addEventListener('beforeunload',()=>draftSave());addEventListener('pagehide',()=>draftSave());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)draftSave();});const DRW={open:(()=>{try{return localStorage.getItem('alg_drw')==='1'}catch(e){return false}})()};
+function drwToggle(){DRW.open=!DRW.open;try{localStorage.setItem('alg_drw',DRW.open?'1':'0')}catch(e){}CUR==='purch'?drawPC():renderSum();dkFit();}
+function dkZoom(){const z=isDesk()&&innerWidth<1366?Math.max(.72,Math.round(innerWidth/1366*100)/100):1;DK_Z=z;const v=document.getElementById('view');if(v)v.style.zoom=z===1?'':String(z);}
+let DK_Z=1;
+function dkFit(){const b=document.querySelector('.dk-tbl');if(!b)return;const top=b.getBoundingClientRect().top,ft=document.querySelector('.dk-foot'),fh=ft?ft.getBoundingClientRect().height:0;b.style.height=Math.max(220,(innerHeight-top-fh-12*DK_Z)/DK_Z)+'px';}
+addEventListener('resize',()=>{dkZoom();dkFit();});dkZoom();try{DSK_MQ.addEventListener('change',dkZoom);}catch(e){}
+const DK_AR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M13 6l-6 6 6 6M19 6l-6 6 6 6"/></svg>';
+const DK_AL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M11 6l6 6-6 6M5 6l6 6-6 6"/></svg>';
+function dkDrawer(label,name,inner){return DRW.open?`<aside class="dk-drw open"><button class="dk-close" onclick="drwToggle()">${DK_AL} اقفل</button>${inner}</aside>`:`<button class="dk-drw" onclick="drwToggle()" title="افتح ${label} وآخر الفواتير">${DK_AR}<span>${label}: ${esc(name)}</span></button>`;}
+function dkEntry(p){const pur=p==='p';return`<div class="dk-row dk-entry"><span class="dk-plus">+</span><input id="${p}Code" class="dk-in code" placeholder="كود / باركود" autocomplete="off"><div class="pos-search dk-nm"><input id="${p}Name" class="dk-in" placeholder="اكتب اسم الصنف…" autocomplete="off"><div class="pres" id="${p}Res"></div></div><span></span><input id="${p}Qty" class="dk-in num" placeholder="الكمية" inputmode="decimal"><input id="${p}Pr" class="dk-in num" placeholder="${pur?'سعر الشراء':'السعر'}" inputmode="decimal">${pur?'<span></span>':''}<span class="muted" style="font-size:12px">Enter ↵</span><span></span></div>`;}
+function dkBindEntry(p,add,priceFn){const c=$('#'+p+'Code');if(!c)return;
+  const pick=it=>{const q=N($('#'+p+'Qty').value)||1,pr=$('#'+p+'Pr').value.trim();add(it,q,pr===''?null:N(pr));['Code','Name','Qty','Pr'].forEach(k=>{const e=$('#'+p+k);if(e)e.value='';});setTimeout(()=>$('#'+p+'Code')?.focus(),20);};
+  c.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const v=c.value.trim();if(!v)return;const it=findByCode(v);if(it)pick(it);else{beep&&0;toast('مفيش صنف بالكود '+v);c.select();}});
+  ['Qty','Pr'].forEach(k=>$('#'+p+k).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();c.value.trim()?c.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'})):$('#'+p+'Name').focus();}}));
+  bindSearch(p+'Name',p+'Res',pick,priceFn,!CU()||canAct('cost'));}
+// ---- البيع ----
+function posAddQ(it,q,pr){if(it.active===false&&cart.kind==='sale')return toast('⚠️ الصنف «'+it.name+'» غير نشط — فعّله من الأصناف الأول',4000);
+  const ex=cart.lines.find(l=>l.iid===it.id);if(ex){ex.qty=N(ex.qty)+q;if(pr!=null)ex.price=pr;}else cart.lines.unshift({iid:it.id,code:it.code,name:it.name,qty:q,price:pr!=null?pr:priceOf(it,cart.ptype),buy:N(it.buy)});
+  CART_LAST=it.id;const l=ex||cart.lines[0];if(cart.kind==='sale'&&N(l.qty)>N(it.qty))toast(`⚠️ الكمية أكبر من الرصيد (${f(it.qty)})`);beep();renderCart();}
+function pgPosDsk(){const sale=cart.kind==='sale';document.body.classList.toggle('m-ret',!sale);document.body.classList.add('dsk');
+  view().innerHTML=`<div class="dk"><div class="dk-main">
+  ${sale?'':'<div class="mode-band ret">↩️ مرتجع مبيعات — البضاعة راجعة من العميل</div>'}
+  ${cart.editId?`<div class="edit-bar">✏️ بتعدّل ${sale?'فاتورة البيع':'المرتجع'} رقم ${cart.editNo} — عدّل الأصناف ودوس «حفظ»<button class="btn sm ghost" onclick="cancelEdit()">إلغاء التعديل</button></div>`:''}
+  <div class="dk-bar" id="dkBar"></div>
+  <div class="pos-search dk-srch"><input id="posQ" class="inp" placeholder="🔍 ابحث باسم الصنف أو الكود أو امسح الباركود   (F2)" autocomplete="off"><div class="pres" id="posRes"></div></div>
+  <div class="dk-tbl ${sale?'':'ret'}"><div class="dk-row dk-head"><span>#</span><span>الكود</span><span>الصنف</span><span>الرصيد</span><span>الكمية</span><span>السعر</span><span>الإجمالي</span><span></span></div>${dkEntry('e')}<div id="cartBox"></div></div>
+  </div><div id="dkDrw"></div></div><div class="dk-foot" id="posBot"></div>`;
+  bindSearch('posQ','posRes',it=>posAddQ(it,1,null),i=>priceOf(i,cart.ptype),!CU()||canAct('cost'));dkBindEntry('e',posAddQ,i=>priceOf(i,cart.ptype));
+  renderCart();btPaint();setTimeout(()=>{dkFit();$('#eCode')?.focus();},30);}
+function renderCartDsk(box){const n=cart.lines.length;
+  box.innerHTML=!n?`<div class="empty">🛒 الفاتورة فاضية — اكتب الكود في السطر اللي فوق أو امسح الباركود</div>`:cart.lines.map((l,i)=>{const it=item(l.iid);return`<div class="dk-row${l.iid===CART_LAST?' last':''}"><span class="muted">${n-i}</span><span class="dk-code"><bdi>${esc(l.code||'')}</bdi>${l.code?'<button type="button" class="dk-cp" title="نسخ الكود" onclick="copyText(this.previousElementSibling.textContent)">📋</button>':''}</span><span class="dk-name"><b>${esc(l.name)}</b>${it?.partNo?` <span class="pn-chip" onclick="copyText(this.querySelector('bdi').textContent)">PN <bdi dir="ltr">${esc(it.partNo)}</bdi> 📋</span>`:''}</span><span class="muted">${it?f(it.qty):'-'}</span>
+  <span class="qty"><button onclick="stepLine(${i},-1)">−</button><input inputmode="decimal" value="${l.qty}" oninput="updLine(${i},'qty',this.value)" onfocus="this.select()"><button onclick="stepLine(${i},1)">+</button></span>
+  <input class="cellinp" inputmode="decimal" value="${l.price}" oninput="updLine(${i},'price',this.value)" onfocus="this.select()"><b id="lt${i}">${f(N(l.qty)*N(l.price))}</b><button class="btn xs red" onclick="delLine(${i})">✕</button></div>`;}).join('');}
+function renderSumDsk(){const c=cust(cart.cid),sale=cart.kind==='sale';
+  $('#dkBar').innerHTML=`<span id="dkNo" class="dk-no ${sale?'':'ret'}">${cart.editId?'تعديل ':''}${sale?'فاتورة':'مرتجع'} <b>${curNo()}</b></span><div class="dk-seg"><button class="${sale?'on':''}" onclick="setKind('sale')">🛒 بيع</button><button class="${!sale?'on':''}" onclick="setKind('return')">↩️ مرتجع</button><button onclick="showHeld()">⏸️ معلّقة (${S.held.length})</button></div>
+   ${whSel(cart.wh,"setCartWh(this.value)",sale?'🏬 بيع من':'🏬 يرجع لـ')}
+   <div class="dk-seg"><button class="${cart.ptype==='retail'?'on':''}" onclick="setPtype('retail')">قطاعي</button><button class="${cart.ptype==='whole'?'on':''}" onclick="setPtype('whole')">جملة</button></div>
+   ${sale?'<button type="button" id="sMode" class="pay-mode" onclick="sMode()"></button>':''}<span class="dk-sp"></span>
+   <button class="btn pri" onclick="saveInvoice(true)">🖨️ حفظ وطباعة <small>F9</small></button><button class="btn blue" onclick="saveInvoice(false)">💾 حفظ <small>F10</small></button>
+   <button class="btn ghost" onclick="invSearch('sale')">✏️ تعديل فاتورة</button><button class="btn ghost" onclick="holdCart()">⏸️ تعليق</button><button class="btn ghost" style="color:var(--red)" onclick="clearCart()">🗑️ مسح</button><button class="dk-who" onclick="pickCustomer()">👤 <b>${c?esc(c.name):'عميل نقدي'}</b>${c?` <small class="${bal('c',c.id)>0?'neg':''}">${fm(bal('c',c.id))}</small>`:' <small>اختار عميل</small>'}</button>`;
+  $('#posBot').innerHTML=`<span>الإجمالي (<span id="sCnt"></span> صنف) <b id="sTot"></b></span>
+   <label>خصم <input inputmode="decimal" id="sDisc" class="inp" value="${cart.disc||''}" placeholder="0" oninput="cart.disc=N(this.value);refreshSum()"></label>
+   <label id="sPaidRow">${sale?'المدفوع':'المرتجع نقداً'} <input inputmode="decimal" id="sPaid" class="inp" placeholder="0" value="${cart.paid??''}" oninput="cart.paid=this.value===''?(cart.kind==='sale'?0:null):N(this.value);refreshSum()" onfocus="this.select()"></label>
+   <span><span id="sRemL"></span> <b id="sRem"></b></span><div class="dk-net">الصافي <b id="sNet"></b></div>`;
+  $('#dkDrw').innerHTML=dkDrawer('العميل',c?c.name:'عميل نقدي',`<button class="cust-btn" onclick="pickCustomer()"><span>👤 ${c?esc(c.name):'عميل نقدي'}</span><small>${c?'رصيده: '+fm(bal('c',c.id)):'اختيار عميل'}</small></button>${histBox('c',cart.cid)}${btBar('cash')}`);
+  if(DRW.open)btPaint();refreshSum();}
+// ---- المشتريات ----
+function pcAddQ(it,q,pr){const e=pc.lines.find(l=>l.iid===it.id);if(e){e.qty=N(e.qty)+q;if(pr!=null)e.buy=pr;}else pc.lines.unshift({iid:it.id,code:it.code,bar:itemBar(it),name:it.name,qty:q,buy:pr!=null?pr:N(it.buy),disc:0,retail:N(it.retail),whole:N(it.whole)});PC_LAST=it.id;drawPC();}
+function pgPurchDsk(){document.body.classList.add('m-pur','dsk');
+  view().innerHTML=`<div class="dk"><div class="dk-main">
+  ${pc.editId?`<div class="edit-bar">✏️ بتعدّل فاتورة المشتريات رقم ${pc.editNo} — عدّل الأصناف ودوس «حفظ»<button class="btn sm ghost" onclick="pc=newPC();pgPurch();toast('اتلغى التعديل')">إلغاء التعديل</button></div>`:''}
+  <div class="dk-bar" id="dkBar"></div>
+  <div class="pos-search dk-srch"><input id="pcQ" class="inp" placeholder="🔍 ابحث باسم الصنف أو الكود أو امسح الباركود" autocomplete="off"><div class="pres" id="pcRes"></div></div>
+  <div class="dk-tbl pur"><div class="dk-row dk-head"><span>#</span><span>الكود</span><span>الصنف</span><span>الرصيد</span><span>الكمية</span><span>سعر الشراء</span><span>خصم %</span><span>الإجمالي</span><span></span></div>${dkEntry('p')}<div id="pcBox"></div></div>
+  </div><div id="dkDrw"></div></div><div class="dk-foot pur" id="pcSum"></div>`;
+  bindSearch('pcQ','pcRes',it=>pcAddQ(it,1,null),i=>N(i.buy));dkBindEntry('p',pcAddQ,i=>N(i.buy));drawPC();btPaint();setTimeout(()=>{dkFit();$('#pCode')?.focus();},30);}
+function drawPCDsk(){const n=pc.lines.length;
+  $('#pcBox').innerHTML=!n?'<div class="empty">🚚 اكتب الكود في السطر اللي فوق أو امسح الباركود</div>':pc.lines.map((l,i)=>{const it=item(l.iid),bc=l.bar||itemBar(it)||l.code;return`<div class="dk-row${l.iid===PC_LAST?' last':''}"><span class="muted">${n-i}</span><span class="dk-code"><bdi>${esc(bc||'')}</bdi>${bc?'<button type="button" class="dk-cp" title="نسخ الكود" onclick="copyText(this.previousElementSibling.textContent)">📋</button>':''}</span><span class="dk-name"><b>${esc(l.name)}</b>${multiWh()&&pc.wh!=='main'?` <small class="muted">في ${esc(whName(pc.wh))}: ${f(whQty(it,pc.wh))}</small>`:''}</span><span class="muted">${f(it?.qty)}</span>
+  <input class="cellinp" inputmode="decimal" value="${l.qty}" oninput="pcUpd(${i},'qty',this.value)" onfocus="this.select()"><input class="cellinp" inputmode="decimal" value="${l.buy}" oninput="pcUpd(${i},'buy',this.value)" onfocus="this.select()"><input class="cellinp" inputmode="decimal" value="${N(l.disc)||''}" placeholder="0" oninput="pcUpd(${i},'disc',this.value)" onfocus="this.select()"><b id="pt${i}">${f(N(l.qty)*lnNet(l))}</b><button class="btn xs red" onclick="pc.lines.splice(${i},1);drawPC()">✕</button></div>`;}).join('');
+  const s=supp(pc.sid),pcs=pc.lines.reduce((a,l)=>a+N(l.qty),0),lbl=$('#pcLbl')?$('#pcLbl').checked:true;
+  $('#dkBar').innerHTML=`<span id="dkNo" class="dk-no pur">${pc.editId?'تعديل ':''}مشتريات <b>${curNo()}</b></span><div class="dk-seg"><button class="on">+ فاتورة جديدة</button><button onclick="location.hash='purch/list'">📋 الفواتير (${S.purchases.length})</button></div>
+   ${whSel(pc.wh,"pc.wh=this.value;S.set.purWh=this.value;saveSet();drawPC()",'🏬 يدخل مخزن')}
+   <label class="dk-fld">رقم فاتورة المورد <input class="inp" value="${esc(pc.supInv)}" oninput="pc.supInv=this.value"></label>
+   <label class="dk-fld">التاريخ <input type="date" class="inp" value="${pc.date}" oninput="pc.date=this.value"></label>
+   <button type="button" id="pcMode" class="pay-mode" onclick="pcMode()"></button><span class="dk-sp"></span>
+   <button class="btn green" onclick="savePurch()">💾 حفظ وإضافة للمخزن</button><button class="btn navy" onclick="pcLabels()">🏷️ طباعة الباركود</button>
+   <button class="btn ghost" onclick="invSearch('purch')">✏️ تعديل فاتورة</button><button class="btn ghost" onclick="itemForm(null,it=>pcAddQ(it,1,null))">+ صنف جديد</button><button class="btn ghost" style="color:var(--red)" onclick="releaseNo(pc,'pur');pc=newPC();drawPC()">🗑️ مسح</button><button class="dk-who" onclick="pickCustomer(id=>{pc.sid=id;drawPC()},'s')">🏭 <b>${s?esc(s.name):'اختار المورد'}</b>${s?` <small>له ${fm(bal('s',s.id))}</small>`:''}</button>`;
+  $('#pcSum').innerHTML=`<span>${n} صنف · ${f(pcs)} قطعة</span><label><input type="checkbox" class="chk" id="pcLbl" ${lbl?'checked':''}> اطبع باركود بعد الحفظ</label>
+   <label id="pcPRow">المدفوع للمورد <input inputmode="decimal" id="pcP" class="inp" placeholder="0" oninput="pc.paid=N(this.value);pcRefresh()" onfocus="this.select()"></label>
+   <span>المتبقي للمورد <b id="pcR"></b></span><div class="dk-net">إجمالي الفاتورة <b id="pcT"></b></div>`;
+  $('#dkDrw').innerHTML=dkDrawer('المورد',s?s.name:'اختار المورد',`<button class="cust-btn" onclick="pickCustomer(id=>{pc.sid=id;drawPC()},'s')"><span>🏭 ${s?esc(s.name):'اختيار المورد'}</span><small>${s?'المستحق له: '+fm(bal('s',s.id)):''}</small></button>${histBox('s',pc.sid)}${btBar('label')}`);
+  if(DRW.open)btPaint();pcRefresh();}
+
+
+function addToCart(it){if(isDesk()&&$('#dkBar'))return posAddQ(it,1,null);
   if(it.active===false&&cart.kind==='sale')return toast('⚠️ الصنف «'+it.name+'» غير نشط — فعّله من الأصناف الأول',4000);
   const ex=cart.lines.find(l=>l.iid===it.id);
-  if(ex)ex.qty=N(ex.qty)+1;else cart.lines.push({iid:it.id,code:it.code,name:it.name,qty:1,price:priceOf(it,cart.ptype),buy:N(it.buy)});
-  const l=ex||cart.lines[cart.lines.length-1];
+  if(ex)ex.qty=N(ex.qty)+1;else cart.lines.unshift({iid:it.id,code:it.code,name:it.name,qty:1,price:priceOf(it,cart.ptype),buy:N(it.buy)});
+  const l=ex||cart.lines[0];
   if(cart.kind==='sale'&&N(l.qty)>N(it.qty))toast(`⚠️ الكمية أكبر من الرصيد (${f(it.qty)})`);
   beep();renderCart();
 }
-function pgPos(){
+function pgPos(){draftLoad();if(isDesk())return pgPosDsk();
   const sale=cart.kind==='sale';document.body.classList.toggle('m-ret',!sale);
   view().innerHTML=`${sale?'':'<div class="mode-band ret">↩️ مرتجع مبيعات — البضاعة راجعة من العميل</div>'}<div class="page-h"><h2>${sale?'نقطة البيع':'مرتجع مبيعات'}</h2><small>${cart.editId?(sale?'تعديل فاتورة رقم ':'تعديل مرتجع رقم ')+cart.editNo:sale?'فاتورة رقم '+S.set.nextInv:'مرتجع رقم '+S.set.nextRet}${cart.refNo?' — عن فاتورة '+cart.refNo:''}</small><button class="btn sm ghost srch" onclick="invSearch('sale')">🔍 بحث بكود الفاتورة</button></div>
   ${cart.editId?`<div class="edit-bar">✏️ بتعدّل ${sale?'فاتورة البيع':'المرتجع'} رقم ${cart.editNo} — عدّل الأصناف ودوس «حفظ»<button class="btn sm ghost" onclick="cancelEdit()">إلغاء التعديل</button></div>`:''}
@@ -1638,13 +1773,14 @@ function pgPos(){
   if(matchMedia('(min-width:901px)').matches)$('#posQ').focus();
 }
 function scanToCart(){openScanner(c=>{const it=findByCode(c);it?addToCart(it):toast('مفيش صنف بالباركود '+c);});}
-function setKind(k){if(cart.editId)return toast('خلّص تعديل الفاتورة الأول أو دوس «إلغاء التعديل»');cart.kind=k;if(k==='sale')cart.refNo=null;pgPos();}
+function setKind(k){if(cart.editId)return toast('خلّص تعديل الفاتورة الأول أو دوس «إلغاء التعديل»');if(cart.kind!==k){cart.resNo=null;}cart.kind=k;if(k==='sale')cart.refNo=null;pgPos();}
 function cancelEdit(){cart=newCart();pgPos();toast('اتلغى التعديل — الفاتورة الأصلية زي ما هي');}
 function renderCart(){
   const box=$('#cartBox');if(!box)return;
+  if($('#dkBar')){renderCartDsk(box);return renderSum();}
   box.innerHTML=!cart.lines.length?`<div class="empty">🛒 الفاتورة فاضية — ابحث عن صنف أو امسح الباركود</div>`:
   `<div class="tbl-wrap"><table class="tbl resp compact"><thead><tr><th>الصنف</th><th>الكمية</th><th>سعر البيع</th><th>الإجمالي</th></tr></thead><tbody>
-  ${cart.lines.map((l,i)=>{const it=item(l.iid);return`<tr><td data-label="الصنف"><div class="cart-item-head"><span><b>${esc(l.name)}</b><br><small>${esc(l.code)} · رصيد ${it?f(it.qty):'-'}</small>${it?.partNo?`<br><span class="pn-chip" title="نسخ البارت نمبر" onclick="event.stopPropagation();copyText(this.querySelector('bdi').textContent)">PN <bdi dir="ltr">${esc(it.partNo)}</bdi> 📋</span>`:''}</span><button class="btn xs red" onclick="delLine(${i})">✕</button></div></td>
+  ${cart.lines.map((l,i)=>{const it=item(l.iid);return`<tr><td data-label="الصنف"><div class="cart-item-head"><span><b>${esc(l.name)}</b><br><small>${esc(l.code)} · رصيد ${it?f(it.qty):'-'}</small>${it?.partNo?`<br><span class="pn-chip" title="نسخ رقم القطعة" onclick="event.stopPropagation();copyText(this.querySelector('bdi').textContent)">PN <bdi dir="ltr">${esc(it.partNo)}</bdi> 📋</span>`:''}</span><button class="btn xs red" onclick="delLine(${i})">✕</button></div></td>
   <td data-label="الكمية"><div class="qty"><button onclick="stepLine(${i},-1)">−</button><input inputmode="decimal" value="${l.qty}" oninput="updLine(${i},'qty',this.value)" onfocus="this.select()"><button onclick="stepLine(${i},1)">+</button></div></td>
   <td data-label="سعر البيع"><input class="cellinp" inputmode="decimal" value="${l.price}" oninput="updLine(${i},'price',this.value)" onfocus="this.select()"></td>
   <td data-label="الإجمالي" class="num"><b id="lt${i}">${f(N(l.qty)*N(l.price))}</b></td></tr>`;}).join('')}</tbody></table></div>`;
@@ -1676,22 +1812,25 @@ function histTap(el,t){const id=el.dataset.id,now=Date.now();document.querySelec
 
 function setCartWh(v){cart.wh=v;S.set.posWh=v;saveSet();renderSum();renderCart();}
 function renderSum(){
+  if($('#dkBar')&&CUR!=='purch')return renderSumDsk();
   const box=$('#sumBox');if(!box)return;const c=cust(cart.cid),sale=cart.kind==='sale';
   box.innerHTML=`<button class="cust-btn" onclick="pickCustomer()"><span>👤 ${c?esc(c.name):'عميل نقدي'}</span><small>${c?'رصيده: '+fm(bal('c',c.id)):'اختيار عميل'}</small></button>${whSel(cart.wh,"setCartWh(this.value)",sale?'🏬 بيع من':'🏬 يرجع لـ')}
   <div class="tabs" style="margin:10px 0 4px"><button class="${cart.ptype==='retail'?'on':''}" onclick="setPtype('retail')">قطاعي</button><button class="${cart.ptype==='whole'?'on':''}" onclick="setPtype('whole')">جملة</button></div>
   <div class="sumrow"><span>الإجمالي (<span id="sCnt"></span> صنف)</span><b class="num" id="sTot"></b></div>
   <div class="sumrow"><span>خصم</span><input inputmode="decimal" id="sDisc" value="${cart.disc||''}" placeholder="0" oninput="cart.disc=N(this.value);refreshSum()"></div>
   <div class="net-box"><span>الصافي</span><span id="sNet"></span></div>
-  <div class="sumrow"><span>${sale?'المدفوع':'المرتجع نقداً'}</span><input inputmode="decimal" id="sPaid" value="${cart.paid??''}" oninput="cart.paid=this.value===''?null:N(this.value);refreshSum()" onfocus="this.select()"></div>
+  ${sale?'<div class="sumrow"><span>طريقة الدفع</span><button type="button" id="sMode" class="pay-mode" onclick="sMode()"></button></div>':''}<div class="sumrow" id="sPaidRow"><span>${sale?'المدفوع':'المرتجع نقداً'}</span><input inputmode="decimal" id="sPaid" placeholder="0" value="${cart.paid??''}" oninput="cart.paid=this.value===''?(cart.kind==='sale'?0:null):N(this.value);refreshSum()" onfocus="this.select()"></div>
   <div class="sumrow"><span id="sRemL"></span><b class="num" id="sRem"></b></div>
   <div class="pos-actions two stick" style="margin-top:10px"><button class="btn pri" onclick="saveInvoice(true)">🖨️ حفظ وطباعة</button><button class="btn blue" onclick="saveInvoice(false)">💾 حفظ</button><button class="btn green" onclick="location.hash='purch'">🚚 فاتورة شراء</button></div>
   <div class="pos-actions" style="margin-top:8px"><button class="btn ghost" onclick="holdCart()">⏸️ تعليق</button><button class="btn ghost" style="color:var(--red)" onclick="clearCart()">🗑️ مسح الفاتورة</button></div>${histBox('c',cart.cid)}`;
   refreshSum();
 }
-function refreshSum(){
+function sMode(){cart.paid=cart.paid==null?0:null;refreshSum();if(cart.paid!=null){const p=$('#sPaid');if(p){p.value='';p.focus();}}}
+function refreshSum(){setTimeout(draftSave,0);
   const t=totals(),p=$('#sPaid');if(!$('#sTot'))return;
   $('#sCnt').textContent=cart.lines.length;$('#sTot').textContent=f(t.total);$('#sNet').textContent=fm(t.net);
-  if(cart.paid==null&&document.activeElement!==p)p.value=t.net;
+  const sm=$('#sMode'),cash=cart.paid==null;if(sm){sm.className='pay-mode '+(cash?'cash':'credit');sm.innerHTML=cash?'💵 نقدي':'🕒 آجل';const rw=$('#sPaidRow');if(rw)rw.style.display=cash?'none':'';}
+  if(cash&&document.activeElement!==p)p.value=t.net;else if(sm&&!cash&&document.activeElement!==p)p.value=cart.paid?cart.paid:'';
   $('#sRemL').textContent=cart.kind==='sale'?(t.rem>=0?'الباقي على العميل (آجل)':'الباقي للعميل (فكّة)'):'يُخصم من حساب العميل';
   const r=$('#sRem');r.textContent=fm(Math.abs(t.rem));r.className='num '+(t.rem>0?'neg':t.rem<0?'pos':'');
 }
@@ -1708,7 +1847,7 @@ function pickCustomer(cb=id=>{cart.cid=id;renderSum();},party='c'){
   const draw=()=>{const q=norm(val('pkQ'));$('#pkL').innerHTML=arr.filter(c=>!q||norm(c.name+' '+(c.phone||'')).includes(q)).slice(0,60).map(c=>`<button data-id="${c.id}"><span><b>${esc(c.name)}</b><br><small>${esc(c.phone||'')}</small></span><b class="${bal(party,c.id)>0?'neg':''}">${fm(bal(party,c.id))}</b></button>`).join('')||'<div class="empty">مفيش نتائج</div>';};
   $('#pkQ').oninput=draw;draw();$('#pkL').onclick=e=>{const b=e.target.closest('button');if(b){closeModal();cb(b.dataset.id);}};$('#pkCash').onclick=()=>{closeModal();cb(null);};
 }
-async function saveInvoice(print){
+async function saveInvoice(print){if(!cart.editId&&cart.lines.length){SHOWN_NO=nxtNo(cart.kind);await syFresh();}else SHOWN_NO=null;
   if(!cart.lines.length)return toast('الفاتورة فاضية');
   cart.lines=cart.lines.filter(l=>N(l.qty)>0);
   const t=totals(),sale=cart.kind==='sale',c=cust(cart.cid);
@@ -1720,7 +1859,7 @@ async function saveInvoice(print){
   AUD.skip.add('items');AUD.skip.add('ledger');
   if(old){const os=old.kind==='sale'?1:-1;for(const l of old.lines){const it=item(l.iid);if(it){it.qty=r2(N(it.qty)+os*N(l.qty));await save('items',it);}}
     for(const e of S.ledger.filter(e=>e.ref===old.id))await removeRec('ledger',e.id);}
-  const no=old?old.no:sale?S.set.nextInv++:S.set.nextRet++;
+  const no=old?old.no:takeNo(cart.kind,SHOWN_NO);
   const inv={id:old?old.id:uid(),no,kind:cart.kind,wh:cart.wh||'main',date:old?old.date:today(),time:old?old.time:nowT(),created:old?old.created:new Date().toISOString(),edited:old?today()+' '+nowT():undefined,cid:c?.id||null,cname:c?.name||'',cphone:c?.phone||'',ptype:cart.ptype,
     lines:cart.lines.map(l=>({iid:l.iid,code:l.code,name:l.name,qty:N(l.qty),price:N(l.price),buy:N(item(l.iid)?.buy??l.buy)})),total:t.total,disc:t.disc,net:t.net,paid,rem:r2(t.net-paid),refNo:cart.refNo||null,user:old?.user||curName(),dev:old?.dev||(syOn()?syDev():undefined)};
   const sign=sale?-1:1;
@@ -2052,7 +2191,7 @@ function newPC(){return{wh:(S.set&&S.set.purWh)||'main',lines:[],sid:null,supInv
 const lnNet=l=>r2(N(l.buy)*(1-Math.min(100,Math.max(0,N(l.disc)))/100));
 function pcTot(){const total=r2(pc.lines.reduce((s,l)=>s+N(l.qty)*lnNet(l),0));const paid=pc.paid==null?total:r2(pc.paid);return{total,paid,rem:r2(total-paid)};}
 function pgPurch(tab){
-  if(tab==='list')return pgPurchList();document.body.classList.add('m-pur');
+  if(tab==='list')return pgPurchList();draftLoad();if(isDesk())return pgPurchDsk();document.body.classList.add('m-pur');
   view().innerHTML=`<div class="mode-band pur">🚚 فاتورة مشتريات — شراء من مورد</div><div class="page-h"><h2>فاتورة مشتريات</h2><small>${pc.editId?'تعديل فاتورة رقم '+pc.editNo:'رقم '+S.set.nextPur}</small><button class="btn sm ghost srch" onclick="invSearch('purch')">🔍 بحث بكود الفاتورة</button></div>
   ${pc.editId?`<div class="edit-bar">✏️ بتعدّل فاتورة المشتريات رقم ${pc.editNo} — عدّل الأصناف ودوس «حفظ»<button class="btn sm ghost" onclick="pc=newPC();pgPurch();toast('اتلغى التعديل')">إلغاء التعديل</button></div>`:''}
   <div class="tabs"><button class="on">+ فاتورة جديدة</button><button onclick="location.hash='purch/list'">📋 فواتير المشتريات (${S.purchases.length})</button><button onclick="location.hash='anal/pur'">📈 تحليل الفواتير</button></div>${btBar('label')}
@@ -2060,10 +2199,10 @@ function pgPurch(tab){
   <div class="card" id="pcBox"></div></div><div><div class="card" id="pcSum"></div></div></div>`;
   bindSearch('pcQ','pcRes',pcAdd,i=>N(i.buy));drawPC();btPaint();
 }
-function pcAdd(it){const e=pc.lines.find(l=>l.iid===it.id);if(e)e.qty=N(e.qty)+1;else pc.lines.push({iid:it.id,code:it.code,bar:itemBar(it),name:it.name,qty:1,buy:N(it.buy),disc:0,retail:N(it.retail),whole:N(it.whole)});drawPC();}
-function drawPC(){
+function pcAdd(it){if($('#dkBar'))return pcAddQ(it,1,null);const e=pc.lines.find(l=>l.iid===it.id);if(e)e.qty=N(e.qty)+1;else pc.lines.push({iid:it.id,code:it.code,bar:itemBar(it),name:it.name,qty:1,buy:N(it.buy),disc:0,retail:N(it.retail),whole:N(it.whole)});drawPC();}
+function drawPC(){if($('#dkBar'))return drawPCDsk();
   $('#pcBox').innerHTML=!pc.lines.length?'<div class="empty">🚚 ضيف الأصناف اللي اشتريتها</div>':`<div class="tbl-wrap"><table class="tbl resp compact pc-tbl"><thead><tr><th>باركود الصنف</th><th>اسم الصنف</th><th>الكمية</th><th>السعر</th><th>خصم %</th><th>الإجمالي</th></tr></thead><tbody>
-  ${pc.lines.map((l,i)=>{const bc=l.bar||itemBar(item(l.iid))||l.code;return`<tr><td data-label="الباركود"><span class="bc-cell"><span>${esc(bc)}</span><button type="button" class="cp-btn" title="نسخ الباركود" onclick="copyText(this.previousElementSibling.textContent)">📋</button></span>${item(l.iid)?.partNo?`<span class="pn-chip" title="نسخ البارت نمبر" onclick="copyText(this.querySelector('bdi').textContent)">PN <bdi dir="ltr">${esc(item(l.iid).partNo)}</bdi> 📋</span>`:''}</td>
+  ${pc.lines.map((l,i)=>{const bc=l.bar||itemBar(item(l.iid))||l.code;return`<tr><td data-label="الباركود"><span class="bc-cell"><span>${esc(bc)}</span><button type="button" class="cp-btn" title="نسخ الباركود" onclick="copyText(this.previousElementSibling.textContent)">📋</button></span>${item(l.iid)?.partNo?`<span class="pn-chip" title="نسخ رقم القطعة" onclick="copyText(this.querySelector('bdi').textContent)">PN <bdi dir="ltr">${esc(item(l.iid).partNo)}</bdi> 📋</span>`:''}</td>
   <td data-label="الصنف"><div class="cart-item-head"><span><b>${esc(l.name)}</b><br><small>رصيد ${f(item(l.iid)?.qty)}${multiWh()&&pc.wh!=='main'?' · في '+esc(whName(pc.wh))+': '+f(whQty(item(l.iid),pc.wh)):''}</small></span><button class="btn xs red" onclick="pc.lines.splice(${i},1);drawPC()">✕</button></div></td>
   <td data-label="الكمية"><div class="qty"><input inputmode="decimal" value="${l.qty}" oninput="pcUpd(${i},'qty',this.value)" onfocus="this.select()"></div></td>
   <td data-label="السعر"><input class="cellinp" inputmode="decimal" value="${l.buy}" oninput="pcUpd(${i},'buy',this.value)" onfocus="this.select()"></td>
@@ -2072,7 +2211,7 @@ function drawPC(){
   const s=supp(pc.sid);
   $('#pcSum').innerHTML=`<button class="cust-btn" onclick="pickCustomer(id=>{pc.sid=id;drawPC()},'s')"><span>🏭 ${s?esc(s.name):'اختيار المورد'}</span><small>${s?'المستحق له: '+fm(bal('s',s.id)):''}</small></button>${whSel(pc.wh,"pc.wh=this.value;S.set.purWh=this.value;saveSet();drawPC()",'🏬 يدخل مخزن')}
   <div class="form" style="margin-top:10px;grid-template-columns:1fr 1fr"><div><label>رقم فاتورة المورد</label><input class="inp" value="${esc(pc.supInv)}" oninput="pc.supInv=this.value"></div><div><label>التاريخ</label><input type="date" class="inp" value="${pc.date}" oninput="pc.date=this.value"></div></div>
-  <div class="sumrow" style="margin-top:8px"><span>الإجمالي</span><b class="num" id="pcT"></b></div><div class="sumrow"><span>المدفوع للمورد</span><input inputmode="decimal" id="pcP" oninput="pc.paid=this.value===''?null:N(this.value);pcRefresh()" onfocus="this.select()"></div>
+  <div class="sumrow" style="margin-top:8px"><span>الإجمالي</span><b class="num" id="pcT"></b></div><div class="sumrow"><span>طريقة الدفع</span><button type="button" id="pcMode" class="pay-mode" onclick="pcMode()"></button></div><div class="sumrow" id="pcPRow"><span>المدفوع للمورد</span><input inputmode="decimal" id="pcP" placeholder="0" oninput="pc.paid=N(this.value);pcRefresh()" onfocus="this.select()"></div>
   <div class="net-box"><span>المتبقي للمورد</span><span id="pcR"></span></div>
   <label style="display:block;margin:6px 0 10px"><input type="checkbox" class="chk" id="pcLbl" checked> اطبع باركود للأصناف دي بعد الحفظ</label>
   <div class="pos-actions"><button class="btn navy full" onclick="pcLabels()">🏷️ طباعة الباركود</button><button class="btn green full" onclick="savePurch()">💾 حفظ وإضافة للمخزن</button><button class="btn ghost full" onclick="pc=newPC();drawPC()">مسح</button></div>${histBox('s',pc.sid)}`;
@@ -2081,15 +2220,18 @@ function drawPC(){
 function pcLabelList(lines,sup){const w=S.set.labelPriceType==='whole';return lines.filter(l=>N(l.qty)>0).map(l=>({id:l.iid,n:Math.max(1,Math.round(N(l.qty))),price:w&&N(l.whole)?N(l.whole):N(l.retail),sup:sup||''}));}
 function pcLabels(){if(!pc.lines.length)return toast('ضيف أصناف للفاتورة الأول');labelList=pcLabelList(pc.lines,supp(pc.sid)?.name);labelFrom='purch';location.hash='labels';}
 function pcUpd(i,k,v){pc.lines[i][k]=N(v);const e=$('#pt'+i);if(e)e.textContent=f(N(pc.lines[i].qty)*lnNet(pc.lines[i]));pcRefresh();}
-function pcRefresh(){const t=pcTot(),p=$('#pcP');if(!p)return;$('#pcT').textContent=fm(t.total);if(pc.paid==null&&document.activeElement!==p)p.value=t.total;$('#pcR').textContent=fm(t.rem);}
-async function savePurch(){
+function pcMode(){pc.paid=pc.paid==null?0:null;pcRefresh();if(pc.paid!=null){const p=$('#pcP');if(p){p.value='';p.focus();}}}
+function pcRefresh(){setTimeout(draftSave,0);const t=pcTot(),p=$('#pcP');if(!p)return;$('#pcT').textContent=fm(t.total);const cash=pc.paid==null,b=$('#pcMode'),row=$('#pcPRow');
+  if(b){b.className='pay-mode '+(cash?'cash':'credit');b.innerHTML=cash?'💵 نقدي':'🕒 آجل';}if(row)row.style.display=cash?'none':'';
+  if(!cash&&document.activeElement!==p)p.value=pc.paid?pc.paid:'';$('#pcR').textContent=fm(t.rem);}
+async function savePurch(){if(!pc.editId&&pc.lines.length){SHOWN_NO=nxtNo('pur');await syFresh();}else SHOWN_NO=null;
   if(!pc.lines.length)return toast('الفاتورة فاضية');const t=pcTot(),s=supp(pc.sid);
   if(!s){toast('⚠️ لازم تختار المورد قبل ما تحفظ فاتورة المشتريات',4000);const b=document.querySelector('#pcSum .cust-btn');if(b){b.classList.add('need');b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>b.classList.remove('need'),2500);}return;}
   const old=pc.editId?S.purchases.find(x=>x.id===pc.editId):null;
   if(pc.editId&&!old)return toast('الفاتورة الأصلية مش موجودة');
   AUD.skip.add('items');AUD.skip.add('ledger');
   if(old){for(const l of old.lines){const it=item(l.iid);if(it){it.qty=r2(N(it.qty)-N(l.qty));await save('items',it);}}for(const e of S.ledger.filter(e=>e.ref===old.id))await removeRec('ledger',e.id);}
-  const p={id:old?old.id:uid(),wh:pc.wh||'main',no:old?old.no:S.set.nextPur++,user:old?.user||curName(),date:pc.date||today(),time:old?old.time:nowT(),created:old?old.created:new Date().toISOString(),edited:old?today()+' '+nowT():undefined,sid:s?.id||null,sname:s?.name||'',supInv:pc.supInv,lines:pc.lines.map(l=>({...l,qty:N(l.qty),listBuy:N(l.buy),disc:N(l.disc),buy:lnNet(l)})).filter(l=>l.qty>0),total:t.total,paid:t.paid,rem:t.rem};
+  const p={id:old?old.id:uid(),wh:pc.wh||'main',no:old?old.no:takeNo('pur',SHOWN_NO),user:old?.user||curName(),date:pc.date||today(),time:old?old.time:nowT(),created:old?old.created:new Date().toISOString(),edited:old?today()+' '+nowT():undefined,sid:s?.id||null,sname:s?.name||'',supInv:pc.supInv,lines:pc.lines.map(l=>({...l,qty:N(l.qty),listBuy:N(l.buy),disc:N(l.disc),buy:lnNet(l)})).filter(l=>l.qty>0),total:t.total,paid:t.paid,rem:t.rem};
   const PRE=new Map(p.lines.map(l=>{const it=item(l.iid);return[l.iid,it?{buy:N(it.buy),retail:N(it.retail),whole:N(it.whole)}:{}];}));
   for(const l of p.lines){const it=item(l.iid);if(it){it.qty=r2(N(it.qty)+l.qty);if(l.buy)it.buy=l.buy;if(l.retail)it.retail=l.retail;if(l.whole)it.whole=l.whole;await save('items',it);}}
   if(s&&p.rem)await save('ledger',{id:uid(),party:'s',pid:s.id,date:p.date,created:p.created,type:'purchase',ref:p.id,refNo:p.no,amt:p.rem,note:'فاتورة مشتريات '+p.no});
@@ -2216,10 +2358,11 @@ function partyForm(party,id,onSaved){
     closeModal();toast('تم الحفظ ✓');const cb=window._pfCb;window._pfCb=null;if(cb)cb(o);else if(CUR===(party==='c'?'cust':'supp'))pgParty(party);};
 }
 function delParty(party,id){const P=PL[party];if(bal(party,id))return toast('مينفعش تحذف حساب رصيده مش صفر');confirmBox(`حذف ال${P.one}؟`,async()=>{await removeRec(P.store,id);for(const e of S.ledger.filter(e=>e.pid===id))await removeRec('ledger',e.id);pgParty(party);},'حذف');}
+function pyRest(b,pos){const a=N(val('pyA')),r=r2(b-a),e=$('#pyRest');if(!e)return;e.className='py-rest'+(r<0?' over':r===0&&a?' zero':'');e.innerHTML=r===0&&a?'✅ الحساب اتقفل — الباقي 0':r<0?`الباقي: <b>${fm(-r)}</b> زيادة (هيبقى رصيد بالعكس)`:`الباقي بعد الدفع: <b>${fm(r)}</b> ${pos}`;}
 function payForm(party,id){
   const P=PL[party],c=S[P.store].find(x=>x.id===id),b=bal(party,id);
   modal(`${P.payT} — ${esc(c.name)}`,`<div class="kv"><span>الرصيد الحالي</span><b class="${b>0?'neg':''}">${fm(b)} ${b>0?P.pos:''}</b></div>
-  <div class="form" style="margin-top:12px"><div><label>المبلغ *</label><input class="inp big" id="pyA" inputmode="decimal" autofocus></div><div><label>التاريخ</label><input type="date" class="inp" id="pyD" value="${today()}"></div><div class="w2"><label>ملاحظة</label><input class="inp" id="pyN" placeholder="نقدي / تحويل / شيك ..."></div></div>`,
+  <div class="form" style="margin-top:12px"><div><label>المبلغ *</label><input class="inp big" id="pyA" inputmode="decimal" autofocus oninput="pyRest(${b},'${P.pos}')"><div id="pyRest" class="py-rest">الباقي: <b>${fm(b)}</b></div></div><div><label>التاريخ</label><input type="date" class="inp" id="pyD" value="${today()}"></div><div class="w2"><label>ملاحظة</label><input class="inp" id="pyN" placeholder="نقدي / تحويل / شيك ..."></div></div>`,
   `<button class="btn pri" id="pyS">💾 حفظ ${P.payT}</button><button class="btn ghost" onclick="closeModal()">إلغاء</button>`);
   $('#pyS').onclick=async()=>{const a=N(val('pyA'));if(a<=0)return toast('اكتب المبلغ');
     await save('ledger',{id:uid(),party,pid:id,date:val('pyD')||today(),created:new Date().toISOString(),type:'pay',amt:-a,cash:party==='c'?a:-a,note:val('pyN')||P.payT});
@@ -2443,14 +2586,12 @@ function pgSet(arg){
    ${!s.auth?'<div class="note">🔐 عشان تضيف مستخدمين (كاشير، صنايعي...) لازم الأول تعمل <b>يوزر وباسورد للمدير</b> من الكارت اللي فوق. المدير بيشوف كل حاجة، والمستخدمين بيشوفوا اللي انت تسمحلهم بيه بس.</div>':`<div class="note">المدير (<b>${esc(s.auth.u)}</b>) بيشوف كل حاجة. كل مستخدم بيدخل باليوزر والباسورد بتوعه ويشوف الصفحات اللي انت تفتحهاله بس — والإعدادات للمدير بس.</div>`}
    <div id="usrList">${usersList()}</div>
    <button class="btn pri" style="margin-top:10px" ${s.auth?'':'disabled'} onclick="userForm()">➕ مستخدم جديد</button></div>
-  <div class="card"><div class="sec-t">📥 Excel — استيراد وتصدير</div><div class="note">ارفع ملف <b>.xlsx</b> واحد فيه كل الشيتات (أصناف، عملاء، موردين). البرنامج بيعرف كل شيت من اسمه أو من أعمدته، وبيحط كل حاجة في مكانها. ولو مش متأكد من الشكل، نزّل النموذج واملاه.</div>
-  <div class="toolbar"><label class="btn blue">📂 اختيار ملف Excel<input type="file" id="imF" hidden></label><button class="btn ghost" onclick="downloadTemplate()">⬇️ نموذج فاضي</button><button class="btn ghost" onclick="exportAllXlsx()">⬇️ تصدير كل البيانات Excel</button></div><div id="imBox"></div></div></div>
-  <div>${syCard()}<div class="card" style="border:2px solid #f28c28"><div class="sec-t">📥 تحميل الداتا الكاملة من ملف Excel</div>
-  <div class="note">اختار ملف الداتا الكامل (أي ملف نزّلته من «📗 نسخة Excel كاملة»).<br>البرنامج <b>بيمسح كل البيانات الحالية</b> وياخد من الملف كل حاجة: الأصناف والعملاء والموردين والفواتير القديمة وحركات الحسابات، والترقيم يكمّل بعد آخر فاتورة.</div>
-  <label class="btn pri" style="display:block;width:100%;box-sizing:border-box;margin-top:12px;text-align:center;font-size:16px;padding:14px;cursor:pointer">📂 اختار ملف الداتا وحمّله<input type="file" hidden onchange="restore(this.files[0]);this.value=''"></label></div>
+  <div class="card"><div class="sec-t">📥 Excel — تصدير</div><div class="note" style="display:none">ارفع ملف <b>.xlsx</b> واحد فيه كل الشيتات (أصناف، عملاء، موردين). البرنامج بيعرف كل شيت من اسمه أو من أعمدته، وبيحط كل حاجة في مكانها. ولو مش متأكد من الشكل، نزّل النموذج واملاه.</div>
+  <div class="toolbar"><input type="file" id="imF" hidden><button class="btn ghost" onclick="exportAllXlsx()">⬇️ تصدير كل البيانات Excel</button></div><div class="note" style="margin-top:8px">📦 عايز تنقل بياناتك من برنامج قديم أو من ملف Excel؟ ابعته لفريق <b>M Power Software</b> وهنحطهولك على البرنامج.<br><a class="btn green sm" style="margin-top:8px;text-decoration:none;display:inline-block" target="_blank" href="https://wa.me/${MPC.wa}?text=${encodeURIComponent('السلام عليكم 👋\nعايز أنقل بياناتي على M Power POS\n📧 '+(MP.sess?.email||''))}">💬 كلمنا واتساب</a></div><div id="imBox"></div></div></div>
+  <div>${syCard()}
   <div class="card"><div class="sec-t">💾 النسخ الاحتياطي</div><div class="note">⚠️ البيانات متخزنة على الجهاز ده بس. خد نسخة احتياطية كل يوم واحفظها على فلاشة أو Google Drive.</div>
   <div class="kv"><span>الأصناف</span><b>${S.items.length}</b></div><div class="kv"><span>فواتير البيع</span><b>${S.invoices.length}</b></div><div class="kv"><span>العملاء / الموردين</span><b>${S.customers.length} / ${S.suppliers.length}</b></div><div class="kv"><span>آخر نسخة</span><b>${esc(s.lastBackup||'لسه')}</b></div>
-  <div class="pos-actions" style="margin-top:12px"><button class="btn navy" onclick="backup()">⬇️ تنزيل نسخة</button><button class="btn green" onclick="backupXlsx()">📗 نسخة Excel كاملة</button><label class="btn ghost" style="text-align:center;cursor:pointer">🔄 حوّل ملف نسخة احتياطية لـ Excel<input type="file" hidden onchange="bkToXlsx(this.files[0]);this.value=''"></label><label class="btn ghost" style="text-align:center">⬆️ استرجاع<input type="file" id="rsF" hidden onchange="restore(this.files[0])"></label><button class="btn ghost full" onclick="exportCSV(S.items,'الأصناف')">⬇️ تصدير الأصناف CSV (يفتح في Excel)</button><button class="btn red full" onclick="wipe()">🗑️ مسح كل البيانات</button></div></div></div></div>`;
+  <div class="pos-actions" style="margin-top:12px"><button class="btn navy" onclick="backup()">⬇️ تنزيل نسخة</button><button class="btn green" onclick="backupXlsx()">📗 نسخة Excel كاملة</button><button class="btn ghost full" onclick="exportCSV(S.items,'الأصناف')">⬇️ تصدير الأصناف CSV (يفتح في Excel)</button><button class="btn red full" onclick="wipe()">🗑️ مسح كل البيانات</button></div></div></div></div>`;
   $('#sFmt').value=s.printFmt;$('#sAuto').value=s.autoPrint?'1':'0';$('#sNeg').value=s.allowNeg?'1':'0';$('#pcAuto').value=s.autoPrint?'1':'0';$('#slLang').value=s.lblLang||'tspl';btPaint();bioPaint();
   $('#imF').onchange=e=>importFile(e.target.files[0]);
   const cards=[...view().querySelectorAll('.posgrid .card')],tabs=SET_TABS.filter(t=>cards.some(c=>t[4].some(k=>(c.querySelector('.sec-t')?.textContent||'').includes(k))));
@@ -2653,7 +2794,7 @@ async function backupXlsx(D,fname){const own=!D;D=D||S;const bm=new Map();for(co
   [...(D.invoices||[])].sort(byDate).forEach(v=>{const h=xfOut(XF.inv,v);(v.lines.length?v.lines:[{}]).forEach(l=>sh['فواتير البيع'].push([...h,...xfOut(XF.invL,l)]));});
   [...(D.purchases||[])].sort(byDate).forEach(v=>{const h=xfOut(XF.pur,v);(v.lines.length?v.lines:[{}]).forEach(l=>sh['فواتير المشتريات'].push([...h,...xfOut(XF.purL,l)]));});
   const blob=await zipDeflate(xlsxFiles(sh));if(own){S.set.lastBackup=today()+' '+nowT();await saveSet();}audit('other','البيانات',own?'تنزيل نسخة Excel كاملة':'تحويل نسخة احتياطية لـ Excel',fname||'');
-  download(blob,fname?fname.replace(/\.json$/i,'')+'.xlsx':'العجواني-نسخة-كاملة-'+today()+'.xlsx');toast('✅ اتنزل ملف الإكسل ('+(blob.size/1048576).toFixed(1)+' ميجا)');}
+  download(blob,fname?fname.replace(/\.json$/i,'')+'.xlsx':'MPower-نسخة-كاملة-'+today()+'.xlsx');toast('✅ اتنزل ملف الإكسل ('+(blob.size/1048576).toFixed(1)+' ميجا)');}
 async function bkToXlsx(file){if(!file)return;try{toast('⏳ بقرا ملف النسخة...');const o=JSON.parse(await file.text());if(!o||!Array.isArray(o.items))throw new Error('الملف ده مش نسخة احتياطية من البرنامج');
   await backupXlsx(o,file.name);}catch(e){toast('❌ '+e.message,5000);}}
 function xfParse(book){
@@ -2708,7 +2849,7 @@ async function abOff(){S.set.abOn=false;await saveSet();await abSetH(null);audit
 async function abCard(){const box=$('#abBox');if(!box)return;
   if(!AB.ok){box.innerHTML='<div class="note">الميزة دي شغالة على <b>الكمبيوتر</b> بـ <b>Google Chrome</b> أو <b>Microsoft Edge</b> بس (الموبايل مش بيسمح للمواقع تكتب في فولدر). على الموبايل استخدم «📗 نسخة Excel كاملة» وابعتها لنفسك.</div>';return;}
   const h=await abGetH(),p=h?await abPerm(false):'none';
-  box.innerHTML=!h||!S.set.abOn?`<div class="note">البرنامج هياخد نسخة احتياطية كاملة <b>لوحده</b> كل فترة ويحفظها في فولدر تختاره على الهارد (مثلاً <b>D:\\نسخ العجواني</b>)، ويمسح النسخ القديمة ويسيب آخر كام نسخة بس.</div><div class="ab-loc" style="margin-top:10px"><div><small>مكان الحفظ</small><b class="neg">لسه ما اخترتش فولدر</b></div><button class="btn pri" onclick="abPick()">📁 اختار مكان الحفظ</button></div>`
+  box.innerHTML=!h||!S.set.abOn?`<div class="note">البرنامج هياخد نسخة احتياطية كاملة <b>لوحده</b> كل فترة ويحفظها في فولدر تختاره على الهارد (مثلاً <b>D:\\نسخ M Power</b>)، ويمسح النسخ القديمة ويسيب آخر كام نسخة بس.</div><div class="ab-loc" style="margin-top:10px"><div><small>مكان الحفظ</small><b class="neg">لسه ما اخترتش فولدر</b></div><button class="btn pri" onclick="abPick()">📁 اختار مكان الحفظ</button></div>`
   :`<div class="ab-loc"><div><small>النسخ بتتحفظ في فولدر</small><b>📁 ${esc(h.name)}</b><small class="muted">${S.set.abLastName?'آخر ملف: <bdi dir="ltr">'+esc(S.set.abLastName)+'</bdi>':''}</small></div><button class="btn ghost" onclick="abPick()">📁 غيّر المكان</button></div><div class="kv"><span>الحالة</span><b class="${p==='granted'?'pos':'neg'}">${p==='granted'?'✅ شغال':'⚠️ محتاج تسمح (دوس «خد نسخة دلوقتي»)'}</b></div>
    <div class="kv"><span>آخر نسخة</span><b>${S.set.abLast?esc(new Date(S.set.abLast).toLocaleString('ar-EG')):'لسه'}</b></div>${S.set.abLastName?`<div class="kv"><span>اسم الملف</span><b dir="ltr" style="font-size:12px">${esc(S.set.abLastName)}</b></div>`:''}
    <div class="form" style="margin-top:8px"><div class="w2"><label>إمتى ياخد نسخة</label><select class="inp" onchange="setOpt('abMode',this.value).then(()=>abCard())">
@@ -2722,7 +2863,7 @@ async function abCard(){const box=$('#abBox');if(!box)return;
 
 async function backup(){const o={app:'pos_std',ver:1,at:new Date().toISOString(),settings:S.set,held:S.held};for(const k of ['items','customers','suppliers','invoices','purchases','ledger','expenses','whmoves'])o[k]=S[k];
   S.set.lastBackup=today()+' '+nowT();await saveSet();audit('other','البيانات','تنزيل نسخة احتياطية');download(new Blob([JSON.stringify(o)],{type:'application/json'}),'backup-'+today()+'.json');toast('تم تنزيل النسخة الاحتياطية');}
-async function restore(file){if(!file)return;$('#rsF').value='';let o;
+async function restore(file){if(!file)return;{const r=$('#rsF');if(r)r.value='';}let o;
   let buf;try{buf=await file.arrayBuffer();}catch(e){return toast('مقدرتش أفتح الملف: '+e.message);}
   const zb=new Uint8Array(buf,0,Math.min(2,buf.byteLength));
   if(zb[0]===0x50&&zb[1]===0x4B){toast('⏳ بقرا ملف الإكسل...');try{o=xfParse(await readXlsx(buf));}catch(e){return toast('مقدرتش أقرا الإكسل: '+e.message);}if(!o)return toast('الإكسل ده مش نسخة كاملة من البرنامج — لو فيه أصناف أو عملاء استخدم «استيراد من Excel»');}
@@ -2776,7 +2917,7 @@ function mpErrAr(e){const m=String(e&&e.message||e||'');if(/Failed to fetch|Netw
 // ---- الدخول / التسجيل ----
 async function mpAfterAuth(shop,phone){
   const r=await mpRpc('mp_login',{p_device:mpDev(),p_device_name:mpDevName(),p_shop:shop||null,p_phone:phone||null});
-  if(!r.ok&&r.error==='other_device'){mpSaveLic({blocked:'device',device_name:r.device_name,email:MP.sess.email},r.now);return r;}
+  if(!r.ok&&r.error==='other_device'){mpSaveLic({blocked:'device',device_name:r.device_name,devices:r.devices,max:r.max,email:MP.sess.email},r.now);return r;}
   const acc=Object.assign({},r.acc);acc.blocked=null;mpSaveLic(acc,r.now);
   if(shop&&(!S.set.shop||S.set.shop==='اسم المحل')){S.set.shop=shop;if(phone&&!S.set.phone)S.set.phone=phone;try{await saveSet();}catch{}const bn=$('#brandName');if(bn)bn.textContent=shop;}
   return r;}
@@ -2785,7 +2926,7 @@ function mpAuthScreen(mode='reg',msg=''){return new Promise(res=>{
   const d=document.createElement('div');d.className='mp-ov';
   const draw=()=>{d.innerHTML=`<div class="mp-hero"><div class="mp-logo">M</div><h1>M Power POS</h1><p>حسابات · مخازن · نقطة بيع — شغال من غير نت</p><small dir="ltr">by M Power Software</small></div>
   <form class="mp-card" id="mpF" autocomplete="on"><div class="mp-tabs"><span class="${mode==='reg'?'on':''}" data-m="reg">✨ حساب جديد</span><span class="${mode==='in'?'on':''}" data-m="in">🔐 دخول</span></div>
-  ${mode==='reg'?`<label>اسم المحل</label><input class="inp" id="mpShop" required placeholder="مثلاً: محل النور لقطع الغيار"><label>رقم الموبايل</label><input class="inp" id="mpPhone" inputmode="tel" required placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">`:''}
+  ${mode==='reg'?`<label>اسم المحل</label><input class="inp" id="mpShop" required placeholder="مثلاً: محل النور"><label>رقم الموبايل</label><input class="inp" id="mpPhone" inputmode="tel" required placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right">`:''}
   <label>الإيميل</label><input class="inp" id="mpEm" type="email" required autocomplete="email" dir="ltr" style="text-align:right" placeholder="name@gmail.com">
   <label>كلمة السر</label><input class="inp" id="mpPw" type="password" required minlength="6" autocomplete="${mode==='reg'?'new-password':'current-password'}" placeholder="6 حروف أو أرقام على الأقل">
   <div id="mpE" class="neg" style="min-height:22px;margin:8px 0;font-size:14px;line-height:1.6">${esc(msg)}</div>
@@ -2808,9 +2949,9 @@ function mpAuthScreen(mode='reg',msg=''){return new Promise(res=>{
     }catch(x){E.textContent='⚠️ '+mpErrAr(x);B.disabled=false;B.textContent=old;}};
   };draw();document.body.appendChild(d);});}
 function mpDeviceScreen(){return new Promise(res=>{document.querySelector('.mp-ov')?.remove();const l=MP.lic||{};const d=document.createElement('div');d.className='mp-ov';
-  d.innerHTML=`<div class="mp-hero" style="padding-bottom:60px"><div class="mp-logo">M</div><h1>M Power POS</h1></div><div class="mp-card" style="text-align:center"><div style="font-size:52px">📱</div><h3>الحساب ده شغال على جهاز تاني</h3>
-  <p class="muted" style="margin:8px 0 12px;line-height:1.8">الحساب <b dir="ltr">${esc(l.email||MP.sess?.email||'')}</b> مفتوح دلوقتي على:<br><b>${esc(l.device_name||'جهاز تاني')}</b></p>
-  <div class="note" style="text-align:right;line-height:1.8">النسخة بتشتغل على جهاز واحد بس. اخرج من الجهاز التاني الأول (حسابي ← تسجيل خروج)، أو لو الموبايل ضاع أو اتفرمت كلّمنا وهنحوّلها على الجهاز ده.</div>
+  d.innerHTML=`<div class="mp-hero" style="padding-bottom:60px"><div class="mp-logo">M</div><h1>M Power POS</h1></div><div class="mp-card" style="text-align:center"><div style="font-size:52px">📱</div><h3>${N(l.max)>1?'الحساب وصل لأقصى عدد أجهزة ('+N(l.max)+')':'الحساب ده شغال على جهاز تاني'}</h3>
+  <p class="muted" style="margin:8px 0 12px;line-height:1.8">الحساب <b dir="ltr">${esc(l.email||MP.sess?.email||'')}</b> مفتوح دلوقتي على:<br>${Array.isArray(l.devices)&&l.devices.length?l.devices.map(x=>'<b>'+esc(x.name||'جهاز')+'</b>').join('<br>'):'<b>'+esc(l.device_name||'جهاز تاني')+'</b>'}</p>
+  <div class="note" style="text-align:right;line-height:1.8">${N(l.max)>1?'عدد الأجهزة المسموح بيه للحساب ده '+N(l.max)+'.':'النسخة بتشتغل على جهاز واحد بس.'} اخرج من الجهاز التاني الأول (حسابي ← تسجيل خروج)، أو لو الموبايل ضاع أو اتفرمت كلّمنا وهنحوّلها على الجهاز ده.</div>
   <a class="btn green full" style="margin-top:12px;text-decoration:none" target="_blank" href="https://wa.me/${MPC.wa}?text=${encodeURIComponent('السلام عليكم 👋\nعايز أنقل حساب M Power POS على موبايل جديد\n📧 الإيميل: '+(l.email||MP.sess?.email||''))}">💬 كلمنا واتساب لنقل الحساب</a>
   <button class="btn ghost full" style="margin-top:8px" id="mpRetry">🔄 جرّب تاني</button><button class="btn ghost full" style="margin-top:8px" id="mpOther">دخول بإيميل تاني</button></div><div class="mp-foot" dir="ltr">⚡ M Power Software</div>`;
   document.body.appendChild(d);
@@ -2828,9 +2969,34 @@ async function mpGate(){
   addEventListener('online',()=>setTimeout(()=>{mpCheck();mpAutoBackup();},3000));
   return true;}
 async function mpCheck(){if(!navigator.onLine||!MP.sess)return;try{const r=await mpRpc('mp_status',{p_device:mpDev()});
-    if(!r.ok&&r.error==='other_device'){mpSaveLic({blocked:'device',device_name:r.device_name},r.now);await mpDeviceScreen();return;}
-    if(r.ok){const was=mpState();mpSaveLic(Object.assign({},r.acc,{blocked:null}),r.now);const now=mpState();if(was!=='gold'&&now==='gold')mpCongrats();if(was!==now)go();}
+    if(!r.ok&&r.error==='other_device'){mpSaveLic({blocked:'device',device_name:r.device_name,devices:r.devices,max:r.max},r.now);await mpDeviceScreen();return;}
+    if(r.ok){const was=mpState();mpSaveLic(Object.assign({},r.acc,{blocked:null}),r.now);const now=mpState();if(was!=='gold'&&now==='gold')mpCongrats();if(was!==now)go();setTimeout(()=>mpSyncInit(),800);setTimeout(()=>mpPushCheck(),1500);}
   }catch(e){if(e.status===401||e.status===400){/* محتاج يدخل تاني */}}}
+// ===== مزامنة تلقائية بين أجهزة المحل (جولد) =====
+async function mpSyncInit(){if(!syMP()||!navigator.onLine||!BOOTED)return;const key='mpsync_'+MP.sess.uid;let done=null;try{done=localStorage.getItem(key);}catch{}
+  if(done){if(!SY.timer)syStart();return;}
+  if(SY.bulk||mpSyncInit.busy)return;mpSyncInit.busy=true;MP_SYF=true;
+  try{const rows=await syRpc('doc_stats',{});let sv=0;for(const r of rows||[])sv+=N(r.n);const loc=S.items.length+S.invoices.length+S.purchases.length+S.customers.length+S.suppliers.length;
+    const mark=()=>{try{localStorage.setItem(key,'1');}catch{}};
+    if(!sv&&loc){await syKV('since',0);mark();await syStart();await syUploadAll(false);}
+    else if(sv&&!loc){await syKV('since',0);mark();await syStart();await syRun();toast('☁️ نزلت بيانات المحل من السيرفر');go();}
+    else if(sv&&loc){await new Promise(res=>{modal('☁️ بيانات المحل على السيرفر',`<p style="line-height:1.9">فيه بيانات للمحل ده متزامنة من جهاز تاني (<b>${f(sv)}</b> سجل).<br>تنزّلها على الجهاز ده؟ <b>اللي على الجهاز ده دلوقتي هيتمسح</b> ويبقى زي باقي الأجهزة.</p>`,`<button class="btn pri" id="mpSyD">⬇️ نزّل بيانات المحل</button><button class="btn ghost" id="mpSyL">بعدين</button>`);
+      $('#mpSyD').onclick=async()=>{closeModal();mark();await syStart();await syDownloadAll(true);res();};$('#mpSyL').onclick=()=>{closeModal();res();};});}
+    else{mark();await syStart();}
+  }catch(e){}finally{mpSyncInit.busy=false;MP_SYF=false;}}
+// ===== داتا رفعتها الإدارة للعميل =====
+async function mpPushCheck(){const l=MP.lic;if(!l||!l.push_at||!l.push_path||!MP.sess||!navigator.onLine)return;let seen=null;try{seen=localStorage.getItem('mp_push_seen');}catch{}
+  if(seen===l.push_at||mpPushCheck.busy||$('#modalHost .ov'))return;mpPushCheck.busy=true;
+  try{const r=await mpReq('/storage/v1/object/authenticated/backups/'+l.push_path.split('/').map(encodeURIComponent).join('/'),{raw:true});if(!r.ok)throw new Error('HTTP '+r.status);
+    const buf=await r.arrayBuffer(),name=l.push_path.split('/').pop(),mark=()=>{try{localStorage.setItem('mp_push_seen',l.push_at);}catch{}mpRpc('mp_push_done',{}).catch(()=>{});};
+    await new Promise(res=>{modal('📦 داتا جديدة من M Power',`<div style="text-align:center;font-size:44px">📦</div><p style="line-height:1.9;text-align:center">فريق <b>M Power Software</b> جهّزلك ملف بيانات${l.push_note?'<br><b>'+esc(l.push_note)+'</b>':''}<br><small class="muted">${esc(name)}</small></p><div class="note">${/\.xlsx$/i.test(name)?'هتختار بعدها «إضافة» أو «دمج» للأصناف والعملاء.':'⚠️ الداتا اللي على الجهاز دلوقتي هتتمسح ويتحط مكانها الملف ده.'}</div>`,
+      `<button class="btn pri" id="mpPy">⬇️ حطّ الداتا دي</button><button class="btn ghost" id="mpPn">بعدين</button>`);
+      $('#mpPn').onclick=()=>{closeModal();res();};
+      $('#mpPy').onclick=async()=>{closeModal();try{
+        if(/\.xlsx$/i.test(name)){location.hash='set/data';await new Promise(r=>setTimeout(r,400));const box=$('#imBox');if(box)box.scrollIntoView({behavior:'smooth',block:'center'});await importFile(new File([buf],name));}
+        else{const txt=/\.gz$/i.test(name)?await mpGunzip(buf):new TextDecoder().decode(buf);await fullLoad(JSON.parse(txt));}
+        mark();}catch(e){toast('⚠️ مقدرتش أفتح الملف: '+(e.message||e),6000);}res();};});
+  }catch(e){}finally{mpPushCheck.busy=false;}}
 function mpPaint(){{const bn=$('#brandName');if(bn&&S.set&&S.set.shop&&S.set.shop!=='اسم المحل')bn.textContent=S.set.shop;}const b=$('#mpPill');if(!b)return;const s=mpState();b.style.display=s==='none'?'none':'';
   b.className='mp-pill '+s;b.innerHTML=s==='gold'?'⭐ جولد':s==='trial'?`🎁 باقي ${mpDaysLeft()} ${mpDaysLeft()===1?'يوم':mpDaysLeft()===2?'يومين':'أيام'}`:s==='off'?'⏸️ موقوف':'⛔ التجربة خلصت';
   b.onclick=()=>{location.hash=s==='gold'?'acct':'gold';};}
@@ -2838,21 +3004,23 @@ function mpPaint(){{const bn=$('#brandName');if(bn&&S.set&&S.set.shop&&S.set.sho
 function mpLockPage(){const s=mpState(),pg=CUR;const nm=(NAV.find(n=>n[0]===pg)||[])[2]||'الصفحة دي';
   if(s==='expired'||s==='off'){view().innerHTML=`<div class="card" style="max-width:520px;margin:30px auto;text-align:center"><div style="font-size:58px">${s==='off'?'⏸️':'⏰'}</div><h2>${s==='off'?'الحساب موقوف':'التجربة المجانية خلصت'}</h2>
     <p class="muted" style="margin:8px 0 14px;line-height:1.9">داتاك كلها محفوظة ومش هتضيع 👌<br>${s==='off'?'كلمنا عشان نرجّع تشغيل الحساب.':'فعّل إمباور جولد وكمّل شغلك من مكان ما وقفت.'}</p>
-    <a class="btn gold full" href="#gold" style="text-decoration:none;justify-content:center">⭐ فعّل إمباور جولد — ${f(MPC.price)} ج</a><button class="btn ghost full" style="margin-top:8px" onclick="backup()">💾 خد نسخة احتياطية من داتاك</button></div>`;return;}
+    <a class="btn gold full" href="#gold" style="text-decoration:none;justify-content:center">⭐ فعّل إمباور جولد — من ${f(MPC.price)} ج</a><button class="btn ghost full" style="margin-top:8px" onclick="backup()">💾 خد نسخة احتياطية من داتاك</button></div>`;return;}
   view().innerHTML=`<div class="card" style="max-width:520px;margin:30px auto;text-align:center"><div style="font-size:58px">🔒</div><h2>${esc(nm)} في نسخة إمباور جولد</h2>
    <p class="muted" style="margin:8px 0 16px;line-height:1.9">التقارير، العملاء، الخزينة، تحليل الفواتير، طباعة الباركود، حركة الصنف... كله بيتفتح مع إمباور جولد.</p>
    <a class="btn gold full" href="#gold" style="text-decoration:none;justify-content:center">⭐ اعرف أكتر عن إمباور جولد</a><a class="btn ghost full" href="#home" style="margin-top:8px;text-decoration:none;justify-content:center">رجوع</a></div>`;}
-function mpWaBuy(){const l=MP.lic||{};return'https://wa.me/'+MPC.wa+'?text='+encodeURIComponent(`السلام عليكم 👋\nعايز أشتري ⭐ إمباور جولد (${MPC.price} ج)\n🏪 المحل: ${l.shop||S.set.shop||''}\n📧 الإيميل: ${l.email||MP.sess?.email||''}\n📱 الموبايل: ${l.phone||S.set.phone||''}`);}
+const MP_ED='mobile';
+const MP_PKGS=()=>MP_ED==='pc'?[['💻','نسخة الكمبيوتر',1500,'جهاز كمبيوتر واحد'],['💻📱','كمبيوتر + موبايل',2000,'الكمبيوتر والموبايل على نفس الداتا ومتزامنين']]:[['📱','نسخة الموبايل',1500,'موبايل واحد'],['📱💻','موبايل + كمبيوتر',2000,'الموبايل والكمبيوتر على نفس الداتا ومتزامنين']];
+function mpWaBuy(k){const l=MP.lic||{},pk=MP_PKGS()[k||0];return'https://wa.me/'+MPC.wa+'?text='+encodeURIComponent(`السلام عليكم 👋\nعايز أشتري ⭐ إمباور جولد — ${pk[1]} (${pk[2]} ج)\n🏪 المحل: ${l.shop||S.set.shop||''}\n📧 الإيميل: ${l.email||MP.sess?.email||''}\n📱 الموبايل: ${l.phone||S.set.phone||''}`);}
 function pgGold(){const s=mpState();
   view().innerHTML=`<div class="card" style="max-width:560px;margin:10px auto;text-align:center;background:linear-gradient(180deg,#fffaf0,#fff)">
   <div class="mp-gbadge">${s==='gold'?'🎉':'⭐'}</div><h2>M Power Gold</h2><p class="muted">كل مميزات البرنامج — مدى الحياة</p>
   ${s==='gold'?`<div class="note" style="margin:14px 0;background:#e7f8ee;border-color:#9fdcb7;color:#1e6b40">✅ إمباور جولد مفعّل عندك — كل حاجة مفتوحة مدى الحياة</div>`:`
-  <div style="margin:10px 0 2px"><b style="font-size:42px;color:#8a5f00">${f(MPC.price)}</b> <b style="color:#8a5f00">جنيه بس</b></div><p class="muted" style="font-size:12px">دفعة واحدة · من غير اشتراك شهري</p>
+  <div class="mp-pk">${MP_PKGS().map(([ic,t,pr,d],k)=>`<a class="mp-pkc${k?' two':''}" target="_blank" href="${mpWaBuy(k)}"><span class="ic">${ic}</span><b>${t}</b><span class="pr">${f(pr)} <small>ج</small></span><small>${d}</small>${k?'<span class="tag">وفّر — +500 بس للنسخة التانية</span>':''}</a>`).join('')}</div><p class="muted" style="font-size:12px">دفعة واحدة · مدى الحياة · من غير اشتراك شهري — دوس على النسخة اللي عايزها</p>
   ${s==='trial'?`<p style="margin-top:6px;color:#9a6400;font-weight:700">🎁 باقي ${mpDaysLeft()} يوم في التجربة</p>`:s==='expired'?'<p style="margin-top:6px;color:#b42323;font-weight:700">⛔ التجربة المجانية خلصت</p>':''}`}
   <ul class="mp-feat">
    <li>✅ كل الصفحات مفتوحة: التقارير، العملاء، الخزينة، تحليل الفواتير</li><li>✅ طباعة الباركود وحركة الصنف</li><li>✅ مستخدمين وصلاحيات (كاشير، مخزن...)</li>
    <li>✅ نسخة احتياطية على السيرفر أوتوماتيك</li><li>✅ لو الموبايل اتفرمت ترجع داتاك بإيميلك</li><li>✅ طباعة فواتير بلوتوث وUSB وA4 وPDF</li></ul>
-  ${s==='gold'?'':`<a class="btn green full" style="text-decoration:none;justify-content:center;font-size:16px;padding:14px" target="_blank" href="${mpWaBuy()}">💬 اشتري دلوقتي عن طريق واتساب</a>
+  ${s==='gold'?'':`<a class="btn green full" style="text-decoration:none;justify-content:center;font-size:16px;padding:14px" target="_blank" href="${mpWaBuy(0)}">💬 اشتري دلوقتي عن طريق واتساب</a>
   <p class="muted" style="font-size:12px;margin-top:8px;line-height:1.8">الدفع: فودافون كاش · إنستاباي · تحويل بنكي<br>بعد الدفع ابعت صورة التحويل، والتفعيل بيوصلك في دقايق — وبعدها دوس «🔄 تحديث الحالة»</p>
   <button class="btn ghost full" style="margin-top:8px" onclick="mpCheck().then(()=>{toast(mpState()==='gold'?'⭐ جولد مفعّل!':'لسه ما اتفعّلش — لو دفعت استنى دقايق');pgGold();})">🔄 تحديث الحالة</button>`}
   <div class="muted" style="font-size:11px;margin-top:14px" dir="ltr">⚡ M Power Software</div></div>`;}
