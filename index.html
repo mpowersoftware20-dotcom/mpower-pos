@@ -532,6 +532,7 @@ input.cellinp[readonly]{background:#f1f3f6;color:#6b7a90}
 .att-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}.att-btns .btn{padding:18px;font-size:19px;font-weight:900}
 .att-l{display:flex;flex-direction:column;gap:8px}.att-c{display:flex;gap:12px;align-items:center;border:1px solid #e3e8f0;border-radius:12px;padding:8px}.att-c img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#eef2f7;cursor:pointer}
 .att-c a{color:#1d4f91;font-weight:700;font-size:13px}.pill.p-in{background:#e8f7ee;color:#1e7a45;border-radius:10px;padding:1px 8px;font-size:12px}.pill.p-out{background:#fdecec;color:#b23b3b;border-radius:10px;padding:1px 8px;font-size:12px}.att-t td,.att-t th{text-align:center}
+.bot-spk{display:inline-block;margin-top:6px;border:0;background:#e3ebf7;border-radius:14px;padding:3px 10px;cursor:pointer;font-size:14px}.bot-mic.rec{background:#d64545!important;animation:btp 1s infinite}.bot-vt{border:1px solid #d8e0ec;background:#fff;border-radius:16px;padding:5px 14px;font-family:inherit;font-weight:700;color:#0f2a4d;cursor:pointer}
 </style>
 </head>
 <body>
@@ -549,7 +550,7 @@ input.cellinp[readonly]{background:#f1f3f6;color:#6b7a90}
   </header>
   <aside class="side" id="side">
     <nav id="nav"></nav>
-    <div class="side-foot"><div id="curUser" style="color:#f6b26b;font-weight:700;margin-bottom:6px"></div><button class="btn sm ghost" id="logoutBtn" onclick="logout()" style="color:#cfd9ea;border-color:#2c4a75;display:none;margin-bottom:8px">🚪 تسجيل خروج</button><br>إدارة الحسابات والمخازن<br><small>الإصدار 6.3</small><div class="emp-sig"><b dir="ltr">M Power Software</b><div>برنامج M Power POS</div><div dir="ltr">© M Power Software</div></div></div>
+    <div class="side-foot"><div id="curUser" style="color:#f6b26b;font-weight:700;margin-bottom:6px"></div><button class="btn sm ghost" id="logoutBtn" onclick="logout()" style="color:#cfd9ea;border-color:#2c4a75;display:none;margin-bottom:8px">🚪 تسجيل خروج</button><br>إدارة الحسابات والمخازن<br><small>الإصدار 6.4</small><div class="emp-sig"><b dir="ltr">M Power Software</b><div>برنامج M Power POS</div><div dir="ltr">© M Power Software</div></div></div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <main id="view"><div class="empty" style="padding:60px 20px;font-size:17px">⏳ جاري فتح البرنامج...<br><small style="color:#f28c28;font-weight:700" dir="ltr">M Power Software</small></div></main>
@@ -1831,7 +1832,7 @@ function botActs(t){const b=[],seen=new Set();t.replace(/\[\[go:([a-z]+)\]\]/g,(
   return b.length?`<div class="bot-acts">${b.join('')}</div>`:'';}
 function botDraw(){const h=botH(),L=$('#botLog');if(!L)return;
   L.innerHTML=(h.length?'':`<div class="bot-m a"><div class="bot-b">أهلاً بيك 👋 أنا <b>مساعد M Power</b>.<br>اسألني إزاي تعمل أي حاجة في البرنامج، أو عن أرقام محلك زي «بعت كام النهارده؟» أو «مين عليه فلوس؟».</div></div>`)+
-  h.map(m=>`<div class="bot-m ${m.r}"><div class="bot-b">${m.r==='a'?botFmt(m.t)+botActs(m.t):esc(m.t).replace(/\n/g,'<br>')}</div></div>`).join('')+(BOT_BUSY?'<div class="bot-m a"><div class="bot-b bot-typ"><i></i><i></i><i></i></div></div>':'');
+  h.map((m,ix)=>`<div class="bot-m ${m.r}"><div class="bot-b">${m.r==='a'?botFmt(m.t)+botActs(m.t)+`<button class="bot-spk" title="اسمع الرد" onclick="botSpeakIdx(${ix})">🔊</button>`:esc(m.t).replace(/\n/g,'<br>')}</div></div>`).join('')+(BOT_BUSY?'<div class="bot-m a"><div class="bot-b bot-typ"><i></i><i></i><i></i></div></div>':'');
   L.scrollTop=L.scrollHeight;}
 async function botSend(q){q=String((q??(($('#botQ')||{}).value))||'').trim();if(!q||BOT_BUSY)return;const inp=$('#botQ');if(inp){inp.value='';inp.style.height='';}
   const h=botH();const hist=h.slice(-10);h.push({r:'u',t:q,ts:Date.now()});botSaveH(h);
@@ -1839,13 +1840,32 @@ async function botSend(q){q=String((q??(($('#botQ')||{}).value))||'').trim();if(
   BOT_BUSY=true;botDraw();let rep='';
   try{const j=await mpReq('/functions/v1/ai-chat',{method:'POST',body:{q,hist,snap:botSnap(),page:BOT_FROM,ed:MP_ED}});rep=(j&&j.reply)||'معلش مفهمتش، ممكن توضّح؟';}
   catch(e){rep=e.status===404?'المساعد لسه مش متفعّل على السيرفر — كلّم الدعم.\n[[wa:المساعد الذكي مش شغال]]':e.status===401?'سجّل دخول تاني من «حسابي» وجرّب.\n[[go:acct]]':(e.body&&e.body.reply)||'حصلت مشكلة، جرّب تاني بعد شوية 🙏';}
-  BOT_BUSY=false;const h2=botH();h2.push({r:'a',t:rep,ts:Date.now()});botSaveH(h2);botDraw();}
+  BOT_BUSY=false;const h2=botH();h2.push({r:'a',t:rep,ts:Date.now()});botSaveH(h2);botDraw();if(botVoiceOn())botSpeak(rep);}
 function botClear(){confirmBox('مسح المحادثة من الجهاز ده؟',()=>{botSaveH([]);botDraw();});}
+
+// ===== 🎤🔊 صوت المساعد =====
+const BOT_SR=window.SpeechRecognition||window.webkitSpeechRecognition;let BOT_REC=null;
+const botVoiceOn=()=>{try{return localStorage.getItem('mp_bot_v')!=='0';}catch(e){return true;}};
+function botPlain(t){return String(t||'').replace(/\[\[[^\]]*\]\]/g,'').replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/[•\-]\s+/g,'، ').replace(/\d+\.\s+/g,'، ').replace(/[🤖👋📊💰📈💵💸🏦📍👥⚠️🧾↗️💬✅🏁📦🔔📷🗑️]/gu,'').replace(/\s+/g,' ').trim();}
+function botSpeak(t){try{if(!window.speechSynthesis)return toast('الصوت مش مدعوم على الجهاز ده');speechSynthesis.cancel();const x=botPlain(t);if(!x)return;
+  const V=speechSynthesis.getVoices(),v=V.find(v=>/^ar[-_]EG/i.test(v.lang))||V.find(v=>/^ar/i.test(v.lang));
+  const parts=x.match(/[^.!؟?،\n]{1,180}[.!؟?،]?/g)||[x];for(const pc of parts){const u=new SpeechSynthesisUtterance(pc);u.lang=v?v.lang:'ar-EG';if(v)u.voice=v;u.rate=1.02;speechSynthesis.speak(u);}}catch(e){}}
+function botSpeakIdx(i){const h=botH();if(h[i])botSpeak(h[i].t);}
+function botVoiceTgl(){const on=!botVoiceOn();try{localStorage.setItem('mp_bot_v',on?'1':'0');}catch(e){}if(!on)try{speechSynthesis.cancel();}catch(e){}const b=$('#botVt');if(b)b.textContent=on?'🔊 الرد بالصوت: شغال':'🔇 الرد بالصوت: مقفول';toast(on?'🔊 المساعد هيرد بالصوت':'🔇 الرد بالكتابة بس');}
+function botMic(){if(!BOT_SR)return toast('الكلام بالصوت مش مدعوم هنا — استخدم Chrome');const b=$('#botMic');
+  if(BOT_REC){try{BOT_REC.stop();}catch(e){}return;}
+  try{speechSynthesis.cancel();}catch(e){}const r=new BOT_SR();BOT_REC=r;r.lang='ar-EG';r.interimResults=true;r.maxAlternatives=1;let fin='';
+  r.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;fin=t;const q=$('#botQ');if(q)q.value=t;};
+  r.onerror=e=>{if(e.error==='not-allowed')toast('اسمح للمتصفح يستخدم المايك');else if(e.error!=='no-speech'&&e.error!=='aborted')toast('مقدرتش أسمعك — جرّب تاني');};
+  r.onend=()=>{BOT_REC=null;if(b)b.classList.remove('rec');if(fin.trim())botSend(fin.trim());};
+  if(b)b.classList.add('rec');toast('🎤 اتكلم دلوقتي…',2000);r.start();}
+try{window.speechSynthesis&&speechSynthesis.getVoices();window.speechSynthesis&&(speechSynthesis.onvoiceschanged=()=>{});}catch(e){}
 function pgBot(){const chips=['بعت كام النهارده؟','كسبت كام الشهر ده؟','مين عليه فلوس؟','إيه الأصناف الناقصة؟','إزاي أعمل مرتجع؟','إزاي أطبع باركود؟','أسعار الجولد كام؟'];
   view().innerHTML=`<div class="page-h"><h2>🤖 مساعد M Power</h2><small class="muted">اسأل عن البرنامج أو أرقام محلك</small></div>
   <div class="card bot-card"><div id="botLog" class="bot-log"></div>
    <div class="bot-chips">${chips.map(c=>`<button onclick="botSend('${c}')">${c}</button>`).join('')}</div>
-   <div class="bot-in"><textarea id="botQ" rows="1" class="inp" placeholder="اكتب سؤالك…" oninput="this.style.height='';this.style.height=Math.min(120,this.scrollHeight)+'px'"></textarea><button class="btn pri" onclick="botSend()">➤</button></div>
+   <div class="bot-in"><textarea id="botQ" rows="1" class="inp" placeholder="اكتب سؤالك…" oninput="this.style.height='';this.style.height=Math.min(120,this.scrollHeight)+'px'"></textarea>${BOT_SR?'<button class="btn navy bot-mic" id="botMic" title="اتكلم" onclick="botMic()">🎤</button>':''}<button class="btn pri" onclick="botSend()">➤</button></div>
+   <div style="text-align:center"><button class="bot-vt" id="botVt" onclick="botVoiceTgl()">${botVoiceOn()?'🔊 الرد بالصوت: شغال':'🔇 الرد بالصوت: مقفول'}</button></div>
    <div class="bot-ft">المحادثات بتتحفظ عشان نحسّن الخدمة · <a href="javascript:void 0" onclick="botClear()">🗑️ مسح المحادثة</a></div></div>`;
   $('#botQ').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();botSend();}};botDraw();setTimeout(()=>{try{$('#botQ').focus();}catch(e){}},200);}
 function botFab(){let b=document.getElementById('botFab');if(!b){b=document.createElement('button');b.id='botFab';b.className='bot-fab';b.title='المساعد الذكي';b.innerHTML='🤖';b.onclick=()=>{BOT_FROM=CUR;location.hash='bot';};document.body.appendChild(b);}
