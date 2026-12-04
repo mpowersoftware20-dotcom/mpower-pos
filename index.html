@@ -516,6 +516,8 @@ body.dsk .page-h{display:none}
 .wa-btn{background:#25d366;color:#fff;border-color:#25d366}.wa-btn:hover{filter:brightness(.95)}
 .mode-band.pret{background:linear-gradient(135deg,#b23b3b,#d64545)!important;color:#fff}.pk-tabs button.on.ret{background:#d64545!important;border-color:#d64545!important;color:#fff!important}.chip.pret{background:#fdecec;color:#b23b3b;border-radius:10px;padding:1px 7px;font-size:11px;font-weight:700}.dk-no.pret{background:#d64545!important;color:#fff!important}
 .lg-prev{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border:2px dashed var(--line,#d8dee8);border-radius:14px;background:#fafbfd;text-align:center}.lg-prev img{max-height:120px;max-width:100%;object-fit:contain}.lg-ph{width:72px;height:72px;border-radius:50%;background:#f08c1a;color:#fff;font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center}.lg-prev small{color:var(--muted)}.lg-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.lg-btns .btn{flex:1}.lg-opts label{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:600}
+.cl-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}.cl-chips button{border:2px solid #d8e0ec;background:#fff;border-radius:20px;padding:7px 14px;font-weight:800;font-family:inherit;cursor:pointer;color:#0f2a4d}.cl-chips button.on{background:#0e7c66;border-color:#0e7c66;color:#fff}.cl-wh{margin-top:14px}.cl-wh-t{font-weight:900;color:#0f2a4d;margin-bottom:6px}.cl-wt th{background:#0f2a4d;color:#fff;padding:7px;font-size:13px}.cl-wt td{text-align:center}.cl-wt td.v{font-weight:800}
+.pdfv{max-height:62vh;overflow:auto;border:1px solid #d8e0ec;border-radius:12px;background:#eef2f7;padding:6px;-webkit-overflow-scrolling:touch}.pdfv img{width:100%;display:block;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#fff}.btn.teal{background:#0e7c66;color:#fff}
 </style>
 </head>
 <body>
@@ -533,7 +535,7 @@ body.dsk .page-h{display:none}
   </header>
   <aside class="side" id="side">
     <nav id="nav"></nav>
-    <div class="side-foot"><div id="curUser" style="color:#f6b26b;font-weight:700;margin-bottom:6px"></div><button class="btn sm ghost" id="logoutBtn" onclick="logout()" style="color:#cfd9ea;border-color:#2c4a75;display:none;margin-bottom:8px">🚪 تسجيل خروج</button><br>إدارة الحسابات والمخازن<br><small>الإصدار 6.0</small><div class="emp-sig"><b dir="ltr">M Power Software</b><div>برنامج M Power POS</div><div dir="ltr">© M Power Software</div></div></div>
+    <div class="side-foot"><div id="curUser" style="color:#f6b26b;font-weight:700;margin-bottom:6px"></div><button class="btn sm ghost" id="logoutBtn" onclick="logout()" style="color:#cfd9ea;border-color:#2c4a75;display:none;margin-bottom:8px">🚪 تسجيل خروج</button><br>إدارة الحسابات والمخازن<br><small>الإصدار 6.2</small><div class="emp-sig"><b dir="ltr">M Power Software</b><div>برنامج M Power POS</div><div dir="ltr">© M Power Software</div></div></div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <main id="view"><div class="empty" style="padding:60px 20px;font-size:17px">⏳ جاري فتح البرنامج...<br><small style="color:#f28c28;font-weight:700" dir="ltr">M Power Software</small></div></main>
@@ -1152,6 +1154,16 @@ function invoiceText(inv,isPurch=false){
 }
 function invoicePDF(inv,isPurch=false){return pdfFromCanvas(invoiceCanvas(inv,isPurch));}
 function pdfName(inv,isPurch){return (isPurch?'مشتريات-':inv.kind==='return'?'مرتجع-':'فاتورة-')+inv.no+'.pdf';}
+function viewPDF(inv,isPurch=false){if(!inv)return;const c=invoiceCanvas(inv,isPurch),name=pdfName(inv,isPurch);
+  const mob=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  if(!mob){try{const u=URL.createObjectURL(pdfFromCanvas(c));const w=window.open(u,'_blank');if(w){setTimeout(()=>URL.revokeObjectURL(u),60000);return;}}catch(e){}}
+  window._pdfInv=[inv,isPurch];
+  modal('👁️ '+(isPurch?(inv.kind==='return'?'مرتجع مشتريات':'فاتورة مشتريات'):inv.kind==='return'?'مرتجع':'فاتورة بيع')+' رقم '+inv.no,`<div class="pdfv"><img src="${c.toDataURL('image/jpeg',.92)}" alt=""></div>
+  <div class="grid-btns" style="margin-top:10px"><button class="btn green" onclick="sharePDFOnly(..._pdfInv)">📤 مشاركة PDF</button><button class="btn blue" onclick="downloadPDF(..._pdfInv)">⬇️ تنزيل</button><button class="btn navy" onclick="printInvoice(_pdfInv[0],'a4',_pdfInv[1])">🖨️ طباعة</button></div>`);}
+async function sharePDFOnly(inv,isPurch=false){if(!inv)return;const blob=invoicePDF(inv,isPurch),name=pdfName(inv,isPurch);
+  const file=new File([blob],name,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return;}catch(e){if(e.name==='AbortError')return;}}
+  toast('المشاركة مش مدعومة على الجهاز ده — افتح الـ PDF وابعته',3500);viewPDF(inv,isPurch);}
 function downloadPDF(inv,isPurch=false){
   const blob=invoicePDF(inv,isPurch),name=pdfName(inv,isPurch);download(blob,name);
   const url=URL.createObjectURL(blob);window._pdfFile=new File([blob],name,{type:'application/pdf'});
@@ -2008,7 +2020,7 @@ async function saveInvoice(print){if(!cart.editId&&cart.lines.length){SHOWN_NO=n
 function invDone(inv){
   modal('✅ تم حفظ الفاتورة',`<div class="done-box"><div class="ok">✓</div><b style="font-size:18px">${inv.kind==='sale'?'فاتورة بيع':'مرتجع'} رقم ${inv.no}</b><div class="muted" style="margin:4px 0 2px">${esc(inv.cname||'عميل نقدي')}</div><div style="font-size:26px;font-weight:800;color:#c96a0a">${fm(inv.net)}</div>${inv.rem?`<div class="neg">المتبقي آجل: ${fm(inv.rem)}</div>`:''}</div>
   <div class="grid-btns"><button class="btn pri" onclick="printInvoice(S.invoices.find(x=>x.id==='${inv.id}'),'80')">🖨️ طباعة 80مم</button><button class="btn navy" onclick="printInvoice(S.invoices.find(x=>x.id==='${inv.id}'),'a4')">📄 طباعة A4</button>
-  <button class="btn blue" onclick="downloadPDF(S.invoices.find(x=>x.id==='${inv.id}'))">⬇️ حفظ PDF</button><button class="btn green" onclick="shareInvoice(S.invoices.find(x=>x.id==='${inv.id}'))">💬 واتساب</button></div>`,
+  <button class="btn blue" onclick="viewPDF(S.invoices.find(x=>x.id==='${inv.id}'))">👁️ فتح PDF</button><button class="btn teal" onclick="sharePDFOnly(S.invoices.find(x=>x.id==='${inv.id}'))">📤 مشاركة PDF</button><button class="btn ghost" onclick="downloadPDF(S.invoices.find(x=>x.id==='${inv.id}'))">⬇️ تنزيل</button><button class="btn green" onclick="shareInvoice(S.invoices.find(x=>x.id==='${inv.id}'))">💬 واتساب</button></div>`,
   `<button class="btn pri" onclick="closeModal();$('#posQ')?.focus()">فاتورة جديدة</button>`);
 }
 document.addEventListener('keydown',e=>{
@@ -2144,7 +2156,7 @@ function invView(id){
   modal(`${i.kind==='sale'?'فاتورة بيع':'مرتجع'} رقم ${i.no}`,`<div class="kv"><span>التاريخ</span><b>${i.date} ${i.time||''}</b></div><div class="kv"><span>العميل</span><b>${esc(i.cname||'نقدي')}</b></div>${i.refNo?`<div class="kv"><span>عن فاتورة</span><b>${i.refNo}</b></div>`:''}
   <table class="tbl" style="margin:10px 0"><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${i.lines.map(l=>`<tr><td>${esc(l.name)}</td><td class="num">${f(l.qty)}</td><td class="num">${f(l.price)}</td><td class="num">${f(l.qty*l.price)}</td></tr>`).join('')}</tbody></table>
   <div class="kv"><span>الإجمالي</span><b>${fm(i.total)}</b></div>${i.disc?`<div class="kv"><span>الخصم</span><b>${fm(i.disc)}</b></div>`:''}<div class="kv"><span>الصافي</span><b>${fm(i.net)}</b></div><div class="kv"><span>المدفوع</span><b>${fm(i.paid)}</b></div><div class="kv"><span>المتبقي</span><b class="${i.rem>0?'neg':''}">${fm(i.rem)}</b></div>`,
-  `<button class="btn pri" onclick="printInvoice(S.invoices.find(x=>x.id==='${id}'),'80')">🖨️ 80مم</button><button class="btn navy" onclick="printInvoice(S.invoices.find(x=>x.id==='${id}'),'a4')">📄 A4</button><button class="btn blue" onclick="downloadPDF(S.invoices.find(x=>x.id==='${id}'))">⬇️ PDF</button><button class="btn green" onclick="shareInvoice(S.invoices.find(x=>x.id==='${id}'))">💬 واتساب</button>
+  `<button class="btn pri" onclick="printInvoice(S.invoices.find(x=>x.id==='${id}'),'80')">🖨️ 80مم</button><button class="btn navy" onclick="printInvoice(S.invoices.find(x=>x.id==='${id}'),'a4')">📄 A4</button><button class="btn blue" onclick="viewPDF(S.invoices.find(x=>x.id==='${id}'))">👁️ فتح PDF</button><button class="btn teal" onclick="sharePDFOnly(S.invoices.find(x=>x.id==='${id}'))">📤 مشاركة PDF</button><button class="btn ghost" onclick="downloadPDF(S.invoices.find(x=>x.id==='${id}'))">⬇️ تنزيل</button><button class="btn green" onclick="shareInvoice(S.invoices.find(x=>x.id==='${id}'))">💬 واتساب</button>
   <button class="btn ghost" onclick="editInvoice('${id}')">✏️ تعديل</button>${i.kind==='sale'?`<button class="btn ghost" onclick="returnFrom('${id}')">↩️ مرتجع</button>`:''}<button class="btn red" onclick="delInvoice('${id}')">🗑️ حذف</button>`,true);
 }
 function editInvoice(id){if(!canAct('edit'))return toast('🔒 مش مسموح لك تعدّل الفواتير');const i=S.invoices.find(x=>x.id===id);if(!i)return;
@@ -2390,7 +2402,7 @@ function purchView(id){
   modal((isPR(p)?'↩️ مرتجع مشتريات رقم ':'فاتورة مشتريات رقم ')+p.no,`<div class="kv"><span>المورد</span><b>${esc(p.sname||'نقدي')}</b></div><div class="kv"><span>التاريخ</span><b>${p.date}</b></div>
   <table class="tbl" style="margin:10px 0"><thead><tr><th>الباركود</th><th>الصنف</th><th>الكمية</th><th>السعر</th><th>خصم %</th><th>الإجمالي</th></tr></thead><tbody>${p.lines.map(l=>{const bc=l.bar||itemBar(item(l.iid))||l.code||'';return`<tr><td><span class="bc-cell"><span>${esc(bc)}</span>${bc?`<button type="button" class="cp-btn" onclick="copyText(this.previousElementSibling.textContent)">📋</button>`:''}</span></td><td>${esc(l.name)}</td><td class="num">${f(l.qty)}</td><td class="num">${f(l.listBuy??l.buy)}</td><td class="num">${N(l.disc)?f(l.disc)+'%':''}</td><td class="num">${f(l.qty*l.buy)}</td></tr>`;}).join('')}</tbody></table>
   <div class="kv"><span>الإجمالي</span><b>${fm(p.total)}</b></div><div class="kv"><span>${isPR(p)?'المسترد نقداً':'المدفوع'}</span><b>${fm(p.paid)}</b></div><div class="kv"><span>${isPR(p)?'اتخصم من الحساب':'المتبقي'}</span><b>${fm(p.rem)}</b></div>`,
-  `<button class="btn navy" onclick="printInvoice(S.purchases.find(x=>x.id==='${id}'),'a4',true)">📄 طباعة</button><button class="btn blue" onclick="downloadPDF(S.purchases.find(x=>x.id==='${id}'),true)">⬇️ PDF</button>
+  `<button class="btn navy" onclick="printInvoice(S.purchases.find(x=>x.id==='${id}'),'a4',true)">📄 طباعة</button><button class="btn blue" onclick="viewPDF(S.purchases.find(x=>x.id==='${id}'),true)">👁️ فتح PDF</button><button class="btn teal" onclick="sharePDFOnly(S.purchases.find(x=>x.id==='${id}'),true)">📤 مشاركة PDF</button><button class="btn ghost" onclick="downloadPDF(S.purchases.find(x=>x.id==='${id}'),true)">⬇️ تنزيل</button>
   <button class="btn ghost" onclick="{const p=S.purchases.find(x=>x.id==='${id}');labelList=pcLabelList(p.lines,p.sname||supp(p.sid)?.name);}labelFrom='';closeModal();location.hash='labels'">🏷️ باركود</button><button class="btn ghost" onclick="editPurch('${id}')">✏️ تعديل</button><button class="btn red" onclick="delPurch('${id}')">🗑️ حذف</button>`,true);
 }
 function editPurch(id){if(!canAct('edit'))return toast('🔒 مش مسموح لك تعدّل الفواتير');const p=S.purchases.find(x=>x.id===id);if(!p)return;
@@ -2578,7 +2590,9 @@ function delExp(id){confirmBox('حذف الحركة دي؟',async()=>{await remo
 
 // ================= التقفيل اليومي =================
 let CLD=null;
-function closeData(d){const inD=x=>x.date===d,S2=S.invoices.filter(i=>inD(i)&&i.kind==='sale'),R2=S.invoices.filter(i=>inD(i)&&i.kind==='return'),P2=S.purchases.filter(inD);
+let CLW='';const clWhs=()=>WHS().filter(w=>w&&w.id);
+const clProf=a=>a.reduce((s,i)=>s+N(i.net)-i.lines.reduce((x,l)=>x+N(l.qty)*N(l.buy),0),0);
+function closeData(d,wh){const inW=x=>!wh||(x.wh||'main')===wh,inD=x=>x.date===d&&inW(x),S2=S.invoices.filter(i=>inD(i)&&i.kind==='sale'),R2=S.invoices.filter(i=>inD(i)&&i.kind==='return'),P2=S.purchases.filter(inD);
   const sm=(a,fn)=>r2(a.reduce((s,x)=>s+N(fn(x)),0)),cr=S2.filter(i=>N(i.rem)>0.005),ca=S2.filter(i=>N(i.rem)<=0.005);
   const L=S.ledger.filter(e=>inD(e)&&e.type==='pay'),E=S.expenses.filter(inD);
   const prev=new Date(d);prev.setDate(prev.getDate()-1);
@@ -2586,32 +2600,45 @@ function closeData(d){const inD=x=>x.date===d,S2=S.invoices.filter(i=>inD(i)&&i.
     gross:sm(S2,i=>i.total),disc:sm(S2,i=>i.disc),net:sm(S2,i=>i.net),cash:sm(ca,i=>i.net),credit:sm(cr,i=>i.net),creditPaid:sm(cr,i=>i.paid),creditRem:sm(cr,i=>i.rem),
     ret:sm(R2,i=>i.net),retCash:sm(R2,i=>i.paid),exp:sm(E.filter(e=>e.type!=='in'),e=>e.amt),dep:sm(E.filter(e=>e.type==='in'),e=>e.amt),
     coll:sm(L.filter(e=>e.party==='c'),e=>e.cash),supPay:sm(L.filter(e=>e.party==='s'),e=>-N(e.cash)),pur:sm(P2,p=>pSg(p)*p.total),purPaid:sm(P2,p=>pSg(p)*p.paid),
-    profit:r2(S2.reduce((s,i)=>s+N(i.net)-i.lines.reduce((a,l)=>a+N(l.qty)*N(l.buy),0),0)-R2.reduce((s,i)=>s+N(i.net)-i.lines.reduce((a,l)=>a+N(l.qty)*N(l.buy),0),0)),
+    profit:r2(clProf(S2)-clProf(R2)),wh:wh||'',
     open:cashBalance('',today(prev)),day:cashBalance(d,d),close:cashBalance('',d)};
+  o.netSales=r2(o.net-o.ret);o.netProfit=r2(o.profit-o.exp);
+  if(!wh){const all=S.invoices.filter(i=>i.date===d),ap=S.purchases.filter(x=>x.date===d);
+    o.byWh=clWhs().map(w=>{const k=x=>(x.wh||'main')===w.id,s1=all.filter(i=>k(i)&&i.kind==='sale'),r1=all.filter(i=>k(i)&&i.kind==='return'),p1=ap.filter(k);
+      return{id:w.id,name:w.name,n:s1.length,nr:r1.length,net:r2(s1.reduce((a,i)=>a+N(i.net),0)-r1.reduce((a,i)=>a+N(i.net),0)),profit:r2(clProf(s1)-clProf(r1)),pur:r2(p1.reduce((a,x)=>a+pSg(x)*N(x.total),0))};});}
   return o;}
-function closeRows(o){const c=canAct('cost');return[
+function closeRows(o){const c=canAct('cost'),W=!!o.wh;if(W)return[
+  ['إجمالي المبيعات','(قبل الخصم)',o.gross,'#0f2a4d'],['مبيعات نقدية','',o.cash],['مبيعات آجلة','',o.credit],['الباقي آجل على العملاء','↳',o.creditRem,'#c62828',1],
+  ['إجمالي الخصومات','',o.disc,'#c62828'],['قيمة المرتجعات',o.nr?`(${o.nr} مرتجع)`:'',o.ret,'#c62828'],['صافي المبيعات','(بعد المرتجع)',o.netSales,'#0f2a4d'],
+  ['مشتريات اليوم',o.np?`(${o.np} فاتورة)`:'',o.pur],...(c?[['💰 مجمل ربح اليوم','',o.profit,'#c96a0a']]:[])];
+  return[
   ['إجمالي المبيعات','(قبل الخصم)',o.gross,'#0f2a4d'],['مبيعات نقدية','',o.cash],['مبيعات آجلة','',o.credit],['المحصل منها أثناء البيع','↳',o.creditPaid,'',1],['الباقي آجل على العملاء','↳',o.creditRem,'#c62828',1],
   ['إجمالي الخصومات','',o.disc,'#c62828'],['قيمة المرتجعات',o.nr?`(${o.nr} مرتجع)`:'',o.ret,'#c62828'],['المرتجع نقداً من الخزينة','↳',o.retCash,'',1],
   ['إجمالي المصروفات','',o.exp,'#c62828'],['إجمالي الإيداعات','',o.dep,'#1e9e57'],['إجمالي التحصيل من العملاء','',o.coll,'#1e9e57'],['سداد موردين','',o.supPay,'#c62828'],
-  ['مشتريات اليوم',o.np?`(${o.np} فاتورة)`:'',o.pur],['المدفوع في المشتريات','↳',o.purPaid,'',1],...(c?[['مجمل ربح اليوم','(تقريبي)',o.profit,'#c96a0a']]:[])];}
-function pgClose(arg){const d=/^\d{4}-\d\d-\d\d$/.test(arg||'')?arg:(CLD||today());CLD=d;const o=closeData(d),R=closeRows(o);
+  ['مشتريات اليوم',o.np?`(${o.np} فاتورة)`:'',o.pur],['المدفوع في المشتريات','↳',o.purPaid,'',1],...(c?[['💰 مجمل ربح اليوم','(المبيعات − تكلفة البضاعة)',o.profit,'#c96a0a'],['💵 صافي الربح بعد المصروفات','',o.netProfit,o.netProfit<0?'#c62828':'#1e9e57']]:[])];}
+function closeWhHTML(o){if(o.wh||!o.byWh||o.byWh.length<2)return'';const c=canAct('cost');
+  return`<div class="cl-wh"><div class="cl-wh-t">📍 التقفيل حسب المكان</div><table class="cl-tbl cl-wt"><thead><tr><th>المكان</th><th>الفواتير</th><th>صافي المبيعات</th>${c?'<th>الربح</th>':''}<th>المشتريات</th></tr></thead><tbody>${o.byWh.map(w=>`<tr onclick="CLW='${w.id}';pgClose(CLD)" style="cursor:pointer"><td><b>${esc(w.name)}</b></td><td>${w.n}${w.nr?` <small>(+${w.nr} مرتجع)</small>`:''}</td><td class="v">${fm(w.net)}</td>${c?`<td class="v" style="color:#c96a0a">${fm(w.profit)}</td>`:''}<td class="v">${fm(w.pur)}</td></tr>`).join('')}</tbody></table><small class="muted">دوس على أي مكان تشوف تقفيله بالتفصيل</small></div>`;}
+function pgClose(arg){const d=/^\d{4}-\d\d-\d\d$/.test(arg||'')?arg:(CLD||today());CLD=d;const WS=clWhs();if(CLW&&!WS.some(w=>w.id===CLW))CLW='';const o=closeData(d,CLW),R=closeRows(o);
   const sh=k=>{const x=new Date(d);x.setDate(x.getDate()+k);location.hash='close/'+today(x);};
   view().innerHTML=`<div class="page-h"><h2><span style="display:inline-block;width:34px;height:34px;vertical-align:middle">${ICO_MAN}</span> التقفيل اليومي</h2><small class="muted">${new Date(d).toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</small></div>
   <div class="card" style="max-width:760px;margin:0 auto">
    <div class="cl-bar"><button class="btn ghost sm" id="clN">→ اليوم اللي بعده</button><input type="date" class="inp" id="clD" value="${d}" style="max-width:190px"><button class="btn ghost sm" id="clP">اليوم اللي قبله ←</button>${d!==today()?`<button class="btn navy sm" onclick="location.hash='close/'+today()">النهارده</button>`:''}</div>
+   ${WS.length>1?`<div class="cl-chips"><button class="${CLW?'':'on'}" onclick="CLW='';pgClose(CLD)">🏬 الكل</button>${WS.map(w=>`<button class="${CLW===w.id?'on':''}" onclick="CLW='${w.id}';pgClose(CLD)">📍 ${esc(w.name)}</button>`).join('')}</div>`:''}
    <div class="cl-cnt"><span>🧾 <b>${o.n}</b> فاتورة بيع</span><span>↩️ <b>${o.nr}</b> مرتجع</span><span>🚚 <b>${o.np}</b> مشتريات</span></div>
    <table class="cl-tbl"><tbody>${R.map(([t,s,v,col,sub],i)=>`<tr class="${sub?'sub':''}"><td class="n">${sub?'':i+1-R.slice(0,i).filter(r=>r[4]).length}</td><td>${t} ${s?`<small>${s}</small>`:''}</td><td class="v" style="${col?'color:'+col:''}">${fm(v)}</td></tr>`).join('')}</tbody></table>
-   <div class="cl-net"><div><span>رصيد الخزينة أول اليوم</span><b>${fm(o.open)}</b></div><div class="big"><span>صافي حركة الخزينة اليوم</span><b class="${o.day<0?'neg':''}">${fm(o.day)}</b></div><div><span>رصيد الخزينة آخر اليوم</span><b>${fm(o.close)}</b></div></div>
-   <div class="note" style="margin-top:10px;font-size:12px;line-height:1.8">صافي الخزينة = المحصل نقداً من المبيعات + التحصيل + الإيداعات − المرتجع نقداً − المدفوع للموردين والمشتريات − المصروفات.</div>
-   <div class="pos-actions" style="margin-top:12px"><button class="btn pri" onclick="closePrint('${d}')">🖨️ طباعة التقفيل</button><button class="btn green" onclick="closeWa('${d}')">💬 إرسال واتساب</button></div></div>`;
+   ${closeWhHTML(o)}${CLW?`<div class="note" style="margin-top:10px">📍 ده تقفيل <b>${esc(whName(CLW))}</b> بس — الخزينة والمصروفات والتحصيل بتظهر في «الكل».</div>`:''}
+   <div class="cl-net" style="${CLW?'display:none':''}"><div><span>رصيد الخزينة أول اليوم</span><b>${fm(o.open)}</b></div><div class="big"><span>صافي حركة الخزينة اليوم</span><b class="${o.day<0?'neg':''}">${fm(o.day)}</b></div><div><span>رصيد الخزينة آخر اليوم</span><b>${fm(o.close)}</b></div></div>
+   <div class="note" style="margin-top:10px;font-size:12px;line-height:1.8;${CLW?'display:none':''}">صافي الخزينة = المحصل نقداً من المبيعات + التحصيل + الإيداعات − المرتجع نقداً − المدفوع للموردين والمشتريات − المصروفات.</div>
+   <div class="pos-actions" style="margin-top:12px"><button class="btn pri" onclick="closePrint('${d}',CLW)">🖨️ طباعة التقفيل</button><button class="btn green" onclick="closeWa('${d}',CLW)">💬 إرسال واتساب</button></div></div>`;
   $('#clD').onchange=e=>{if(e.target.value)location.hash='close/'+e.target.value;};$('#clP').onclick=()=>sh(-1);$('#clN').onclick=()=>sh(1);}
-function closeText(d){const o=closeData(d);return`*${S.set.shop}*\n🤑 التقفيل اليومي — ${d}\n`+closeRows(o).map(([t,s,v,c,sub])=>`${sub?'   ':''}${t}: ${f(v)}`).join('\n')+`\n—————\nرصيد أول اليوم: ${f(o.open)}\nصافي الخزينة اليوم: ${f(o.day)}\nرصيد آخر اليوم: ${f(o.close)}`;}
-function closeWa(d){window.open('https://wa.me/?text='+encodeURIComponent(closeText(d)),'_blank');}
-function closePrint(d){const o=closeData(d);
+function closeText(d,wh){const o=closeData(d,wh),c=canAct('cost');return`*${S.set.shop}*\n🤑 التقفيل اليومي${wh?' — 📍 '+whName(wh):''} — ${d}\n`+closeRows(o).map(([t,s,v,cl,sub])=>`${sub?'   ':''}${t}: ${f(v)}`).join('\n')+(wh?'':(o.byWh&&o.byWh.length>1?`\n—————\n📍 حسب المكان:\n`+o.byWh.map(w=>`• ${w.name}: مبيعات ${f(w.net)}${c?' | ربح '+f(w.profit):''}${w.pur?' | مشتريات '+f(w.pur):''}`).join('\n'):'')+`\n—————\nرصيد أول اليوم: ${f(o.open)}\nصافي الخزينة اليوم: ${f(o.day)}\nرصيد آخر اليوم: ${f(o.close)}`);}
+function closeWa(d,wh){window.open('https://wa.me/?text='+encodeURIComponent(closeText(d,wh)),'_blank');}
+function closePrint(d,wh){const o=closeData(d,wh),c=canAct('cost');
   const h=`<div class="rc${S.set.rcBig?' rc-big':''}"><div class="rc-hd"><div class="rc-shop">${esc(S.set.shop)}</div></div>
-   <div class="rc-ttl">🤑 التقفيل اليومي</div><div style="text-align:center;margin:4px 0">${d} — طُبع ${nowT()}</div>
+   <div class="rc-ttl">🤑 التقفيل اليومي${wh?' — '+esc(whName(wh)):''}</div><div style="text-align:center;margin:4px 0">${d} — طُبع ${nowT()}</div>
    <table class="rc-tb"><tbody>${closeRows(o).map(([t,s,v,c,sub])=>`<tr><td style="${sub?'padding-right:10px;font-size:.9em':''}">${t}</td><td style="text-align:left;white-space:nowrap"><b>${f(v)}</b></td></tr>`).join('')}
-   <tr><td colspan="2"><hr></td></tr><tr><td>رصيد أول اليوم</td><td style="text-align:left"><b>${f(o.open)}</b></td></tr><tr><td><b>صافي الخزينة اليوم</b></td><td style="text-align:left"><b>${f(o.day)}</b></td></tr><tr><td>رصيد آخر اليوم</td><td style="text-align:left"><b>${f(o.close)}</b></td></tr></tbody></table>
+   ${!wh&&o.byWh&&o.byWh.length>1?`<tr><td colspan="2"><hr><b>📍 حسب المكان</b></td></tr>${o.byWh.map(w=>`<tr><td>${esc(w.name)}${c?`<br><small>ربح ${f(w.profit)}</small>`:''}</td><td style="text-align:left"><b>${f(w.net)}</b></td></tr>`).join('')}`:''}
+   ${wh?'':`<tr><td colspan="2"><hr></td></tr><tr><td>رصيد أول اليوم</td><td style="text-align:left"><b>${f(o.open)}</b></td></tr><tr><td><b>صافي الخزينة اليوم</b></td><td style="text-align:left"><b>${f(o.day)}</b></td></tr><tr><td>رصيد آخر اليوم</td><td style="text-align:left"><b>${f(o.close)}</b></td></tr>`}</tbody></table>
    <div class="rc-ft" style="margin-top:8px">${esc(curName?curName():'')}</div></div>`;
   doPrint(h,'size:80mm auto;margin:0');}
 
