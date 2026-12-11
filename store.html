@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f28c28">
+<meta name="theme-color" content="#0c4a6e">
 <title>المتجر — M Power</title>
 <style>
 :root{--ac:#f28c28;--ink:#14223a;--mut:#64748b;--bg:#f4f6fa;--line:#e3e8f0;--ok:#1e9e57;--bad:#c62828}
@@ -69,28 +69,81 @@ label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
 .spin{width:40px;height:40px;border:4px solid var(--line);border-top-color:var(--ac);border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
 .toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:60;font-weight:700;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+/* ===== Liquid Glass theme ===== */
+:root{--gb1:#7c3aed;--gb2:#06b6d4;--gb3:#f43f5e;--gbg:linear-gradient(160deg,#1e1b4b,#312e81 45%,#0f172a);--gc:rgba(255,255,255,.12);--gc2:rgba(255,255,255,.2);--gbr:rgba(255,255,255,.28);--gink:#f8fafc;--gmut:rgba(241,245,249,.72);--gsh:0 10px 30px rgba(2,6,23,.35);--gin:rgba(255,255,255,.1)}
+body.glass{background:var(--gbg) fixed;color:var(--gink);min-height:100vh;position:relative}
+body.glass:before,body.glass:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.75;pointer-events:none}
+body.glass:before{width:70vw;height:70vw;max-width:520px;max-height:520px;background:var(--gb1);top:-12vw;right:-18vw;animation:gfl 14s ease-in-out infinite alternate}
+body.glass:after{width:65vw;height:65vw;max-width:480px;max-height:480px;background:var(--gb2);bottom:-10vw;left:-20vw;animation:gfl 18s ease-in-out infinite alternate-reverse}
+body.glass #app:before{content:"";position:fixed;z-index:-1;width:45vw;height:45vw;max-width:340px;max-height:340px;border-radius:50%;background:var(--gb3);filter:blur(80px);opacity:.55;top:40%;right:30%;pointer-events:none}
+@keyframes gfl{to{transform:translate(6vw,8vw) scale(1.1)}}
+body.glass .hd{background:transparent;padding-bottom:62px}
+body.glass .lg{background:var(--gc2);border:1px solid var(--gbr);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),var(--gsh);color:#fff}
+body.glass .hd h1{font-size:24px;letter-spacing:-.3px;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+body.glass .st{background:var(--gc2);border:1px solid var(--gbr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.glass .st.cl{background:rgba(244,63,94,.85);color:#fff}
+body.glass .srch input{background:var(--gc2);color:var(--gink);border:1px solid var(--gbr);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),var(--gsh);border-radius:18px}
+body.glass .srch input::placeholder{color:var(--gmut)}
+body.glass .cat{background:var(--gc);border:1px solid var(--gbr);color:var(--gink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+body.glass .cat.on{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#fff));border-color:transparent;color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 45%,transparent)}
+body.glass .note{background:var(--gc);border:1px solid var(--gbr);color:var(--gink);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body.glass .pr{background:var(--gc);border:1px solid var(--gbr);border-radius:24px;backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--gsh);transition:transform .25s}
+body.glass .pr:active{transform:scale(.98)}
+body.glass .pr .im{margin:8px 8px 0;border-radius:18px;background-color:rgba(255,255,255,.08)}
+body.glass .pr .nm{color:var(--gink)}
+body.glass .pr .pc{color:var(--gink)}
+body.glass .pr .pc s{color:var(--gmut)}
+body.glass .pr .out{background:rgba(15,23,42,.55);color:#fecdd3;border-radius:18px}
+body.glass .add{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#fff));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 18px color-mix(in srgb,var(--ac) 40%,transparent);border-radius:14px}
+body.glass .add:disabled{background:rgba(255,255,255,.15);color:var(--gmut);box-shadow:none}
+body.glass .qt{background:var(--gin);border:1px solid var(--gbr)}
+body.glass .qt b{color:var(--gink)}
+body.glass .qt button{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#fff));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+body.glass .bar{background:none}
+body.glass .bar button{background:rgba(15,23,42,.55);border:1px solid var(--gbr);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(2,6,23,.45);border-radius:22px}
+body.glass .ov{background:rgba(2,6,23,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.glass .sh{background:color-mix(in srgb,var(--gsheet,#1e1b4b) 78%,transparent);border:1px solid var(--gbr);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);color:var(--gink);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+body.glass .inp{background:var(--gin);border-color:var(--gbr);color:var(--gink)}
+body.glass .inp option{color:#111}
+body.glass .ln{border-color:var(--gbr)}.body.glass .ln .x small{color:var(--gmut)}
+body.glass .ln .t{background-color:rgba(255,255,255,.1)}
+body.glass .kv.t{border-color:var(--gink)}
+body.glass .big.gh{background:var(--gc2);color:var(--gink);border:1px solid var(--gbr)}
+body.glass .ft,body.glass .empty,body.glass label small,body.glass small{color:var(--gmut)}
+body.glass .sp{color:var(--gmut)}body.glass .sp.on{color:var(--gink)}body.glass .sp i{background:var(--gc2)}
+body.glass .steps:before{background:var(--gbr)}
+body.glass .toast{background:rgba(15,23,42,.7);backdrop-filter:blur(16px)}
+/* light glass */
+body.glass.lt{--gc:rgba(255,255,255,.5);--gc2:rgba(255,255,255,.62);--gbr:rgba(255,255,255,.75);--gink:#1f1235;--gmut:rgba(55,35,80,.7);--gsh:0 10px 30px rgba(120,60,140,.18);--gin:rgba(255,255,255,.6);--gsheet:#fff5f7}
+body.glass.lt .hd{color:var(--gink)}body.glass.lt .hd h1{text-shadow:none}body.glass.lt .lg{color:var(--ac)}
+body.glass.lt .bar button{background:rgba(31,18,53,.78)}
+body.glass.lt .pr .out{background:rgba(255,255,255,.6);color:#be123c}
+body.glass.lt .add:disabled{background:rgba(0,0,0,.08)}
+@media (prefers-reduced-motion:reduce){body.glass:before,body.glass:after{animation:none}}
+body.glass{--gb1:#0ea5e9;--gb2:#10b981;--gb3:#6366f1;--gbg:linear-gradient(160deg,#042f2e,#0c4a6e 50%,#082f49);--gsheet:#0c4a6e}</style>
 </head>
-<body>
+<body class="glass">
 <div id="app"><div class="ld"><div class="spin"></div>بيحمّل المتجر...</div></div>
 <script>
 {
-const C={url:'https://sceoyqqrxqpnbmsxqqon.supabase.co',key:'sb_publishable_MlWoRjVRBQn7FpPs4V76MA_bCvTeOPS'};
+const Q0=new URLSearchParams(location.search),AG=/^[a-z0-9]{10,40}$/i.test(Q0.get('a')||'')?Q0.get('a'):'';
+const C=AG?{url:'https://'+AG+'.supabase.co',key:Q0.get('k')||''}:{url:'https://sceoyqqrxqpnbmsxqqon.supabase.co',key:'sb_publishable_MlWoRjVRBQn7FpPs4V76MA_bCvTeOPS'};
+const PFX=AG?'ag_':'mp_',BASEQ=AG?'a='+encodeURIComponent(AG)+'&k='+encodeURIComponent(C.key)+'&':'';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),N=v=>Number(v)||0;
 const fm=n=>N(n).toLocaleString('en-US',{maximumFractionDigits:2})+' ج';
 const R2PUB='https://pub-4d8f2bd12da64e539b8e96faf382af2c.r2.dev';
 const IMG=p=>!p?'':p.startsWith('r2:')?R2PUB+'/'+p.slice(3).split('/').map(encodeURIComponent).join('/'):C.url+'/storage/v1/object/public/store/'+p.split('/').map(encodeURIComponent).join('/');
-const Q=new URLSearchParams(location.search);const SLUG=(Q.get('s')||location.hash.replace('#','')||'').trim().toLowerCase();const TOK=Q.get('t');
+const Q=new URLSearchParams(location.search);const SLUG=AG?'ag-'+AG.slice(0,8):(Q.get('s')||location.hash.replace('#','')||'').trim().toLowerCase();const TOK=Q.get('t');
 let S=null,IT=[],CAT='',QS='',CART={};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}};
 async function rpc(fn,a){const r=await fetch(C.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:C.key,'Content-Type':'application/json'},body:JSON.stringify(a)});const t=await r.text();let j;try{j=JSON.parse(t);}catch(e){j=t;}if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));return j;}
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200);}
 const msg=h=>{$('#app').innerHTML=`<div class="ld">${h}</div>`;};
-function theme(){const c=S.color&&/^#[0-9a-f]{3,8}$/i.test(S.color)?S.color:'#f28c28';document.documentElement.style.setProperty('--ac',c);document.querySelector('meta[name=theme-color]').content=c;document.title=S.name+' — اطلب أونلاين';}
+function theme(){const c=S.color&&/^#[0-9a-f]{3,8}$/i.test(S.color)?S.color:'#22d3ee';document.documentElement.style.setProperty('--ac',c);document.title=S.name+' — اطلب أونلاين';}
 async function boot(){
   if(TOK)return track(TOK);
   if(!SLUG)return msg('<div style="font-size:48px">🛒</div><b>اللينك ناقص اسم المتجر</b><small>اطلب اللينك الصحيح من المحل</small>');
-  try{const r=await rpc('mp_store_get',{p_slug:SLUG});
+  try{const r=await rpc(PFX+'store_get',AG?{}:{p_slug:SLUG});
     if(!r.ok)return msg(r.error==='off'?`<div style="font-size:48px">⏸️</div><b>${esc(r.name||'المتجر')} مقفول مؤقتاً</b><small>جرّب تاني بعدين أو كلّم المحل</small>`:'<div style="font-size:48px">🔍</div><b>المتجر ده مش موجود</b><small>اتأكد من اللينك</small>');
     S=r.store;IT=r.items||[];CART=ls('mps_cart_'+SLUG)||{};for(const k in CART)if(!IT.some(i=>i.id===k))delete CART[k];theme();draw();
     const last=ls('mps_ord_'+SLUG);if(last&&last.t&&Date.now()-last.at<3*864e5)setTimeout(()=>{const b=$('#lastO');if(b)b.style.display='';},300);
@@ -146,22 +199,22 @@ async function place(){const g=id=>($('#'+id)?.value||'').trim(),E=$('#oE'),B=$(
   const n=g('oN'),p=g('oP'),d=g('oD'),aSel=$('#oA'),a=aSel?aSel.value:'';
   if(n.length<2)return E.textContent=ERR.name;if(p.replace(/\D/g,'').length<10)return E.textContent=ERR.phone;if(aSel&&!a)return E.textContent='اختار المنطقة';if(d.length<5)return E.textContent=ERR.addr;
   ls('mps_me',{n,p,d,area:a});B.disabled=true;B.textContent='⏳ بيتبعت...';
-  try{const r=await rpc('mp_order_place',{p_slug:SLUG,p_name:n,p_phone:p,p_addr:d,p_area:a==='__o'?'منطقة تانية':a,p_note:g('oT'),p_items:Object.entries(CART).map(([id,q])=>({id,q}))});
+  try{const r=await rpc(PFX+'order_place',{...(AG?{}:{p_slug:SLUG}),p_name:n,p_phone:p,p_addr:d,p_area:a==='__o'?'منطقة تانية':a,p_note:g('oT'),p_items:Object.entries(CART).map(([id,q])=>({id,q}))});
     if(!r.ok){B.disabled=false;B.textContent='✅ أكّد الطلب';E.textContent=(ERR[r.error]||'حصلت مشكلة')+(r.name?': '+r.name:'');if(r.error==='item_out'&&r.id){const i=IT.find(x=>x.id===r.id);if(i){i.a=false;delete CART[i.id];ls('mps_cart_'+SLUG,CART);grid();bar();}}return;}
     const lines=Object.entries(CART).map(([k,q])=>{const i=IT.find(x=>x.id===k);return i?`• ${i.name} × ${q}`:'';}).filter(Boolean).join('\n');
     ls('mps_ord_'+SLUG,{t:r.token,no:r.no,at:Date.now()});CART={};ls('mps_cart_'+SLUG,CART);grid();bar();
     const wtxt=`طلب جديد رقم ${r.no} من المتجر 🛒\n${lines}\nالإجمالي: ${fm(r.total)}\nالاسم: ${n}\nالموبايل: ${p}\nالعنوان: ${d}`;
     sheet(`<div class="ok"><div class="c">✅</div><h2>طلبك وصل!</h2><p>رقم الطلب <b style="font-size:22px">#${r.no}</b><br>الإجمالي <b>${fm(r.total)}</b> (كاش عند الاستلام)</p><p style="color:var(--mut)">المحل هيأكد معاك على الموبايل.</p></div>
-     <button class="big" onclick="location.href='?t=${r.token}'">📦 تابع حالة الطلب</button>${S.wa?`<a class="big g" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(waN(S.wa))}?text=${encodeURIComponent(wtxt)}">💬 ابعت الطلب على واتساب المحل</a>`:''}<button class="big gh" onclick="closeSh()">رجوع للمتجر</button>`);
+     <button class="big" onclick="location.href='?${BASEQ}t=${r.token}'">📦 تابع حالة الطلب</button>${S.wa?`<a class="big g" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(waN(S.wa))}?text=${encodeURIComponent(wtxt)}">💬 ابعت الطلب على واتساب المحل</a>`:''}<button class="big gh" onclick="closeSh()">رجوع للمتجر</button>`);
   }catch(e){B.disabled=false;B.textContent='✅ أكّد الطلب';E.textContent='مفيش اتصال — جرّب تاني';}}
-window.openLast=()=>{const l=ls('mps_ord_'+SLUG);if(l)location.href='?t='+l.t;};
+window.openLast=()=>{const l=ls('mps_ord_'+SLUG);if(l)location.href='?'+BASEQ+'t='+l.t;};
 const STEPS=[['new','📝','اتبعت'],['accepted','✅','اتأكد'],['shipping','🛵','في الطريق'],['done','🎉','اتسلم']];
-async function track(t){try{const r=await rpc('mp_order_track',{p_token:t});if(!r.ok)return msg('<div style="font-size:48px">🔍</div><b>الطلب ده مش موجود</b>');
+async function track(t){try{const r=await rpc(PFX+'order_track',{p_token:t});if(!r.ok)return msg('<div style="font-size:48px">🔍</div><b>الطلب ده مش موجود</b>');
   S={color:r.color||'',name:r.store};theme();const k=STEPS.findIndex(s=>s[0]===r.status),bad=r.status==='rejected'||r.status==='cancelled';
   $('#app').innerHTML=`<div class="hd" style="padding-bottom:24px"><div class="wrap"><div class="lg">📦</div><div><h1>طلب رقم #${r.no}</h1><small>${esc(r.store)}</small></div></div></div><div class="wrap" style="max-width:640px"><div class="sh" style="border-radius:20px;margin-top:14px;max-height:none">
   ${bad?`<div class="ok"><div class="c">❌</div><h2>${r.status==='rejected'?'المحل اعتذر عن الطلب':'الطلب اتلغى'}</h2><p>كلّم المحل لو عندك سؤال.</p></div>`:`<div class="steps">${STEPS.map((s,i)=>`<div class="sp ${i<=k?'on':''}"><i>${s[1]}</i>${s[2]}</div>`).join('')}</div>`}
   ${(r.items||[]).map(i=>`<div class="kv"><span>${esc(i.name)} × ${N(i.q)}</span><b>${fm(N(i.price)*N(i.q))}</b></div>`).join('')}${N(r.fee)?`<div class="kv"><span>التوصيل</span><b>${fm(r.fee)}</b></div>`:''}<div class="kv t"><span>الإجمالي</span><span>${fm(r.total)}</span></div>
-  ${r.wa?`<a class="big g" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(waN(r.wa))}?text=${encodeURIComponent('بخصوص طلبي رقم '+r.no)}">💬 كلّم المحل</a>`:''}<a class="big gh" style="display:block;text-align:center;text-decoration:none" href="?s=${esc(r.slug)}">🛒 رجوع للمتجر</a>
+  ${r.wa?`<a class="big g" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(waN(r.wa))}?text=${encodeURIComponent('بخصوص طلبي رقم '+r.no)}">💬 كلّم المحل</a>`:''}<a class="big gh" style="display:block;text-align:center;text-decoration:none" href="?${AG?BASEQ.slice(0,-1):'s='+esc(r.slug)}">🛒 رجوع للمتجر</a>
   <p style="text-align:center;color:var(--mut);font-size:12px">الصفحة بتتحدث لوحدها</p></div></div>`;
   if(!bad&&r.status!=='done')setTimeout(()=>track(t),20000);}catch(e){setTimeout(()=>track(t),15000);}}
 boot();
