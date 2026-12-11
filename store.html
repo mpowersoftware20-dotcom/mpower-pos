@@ -78,7 +78,8 @@ label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
 const C={url:'https://sceoyqqrxqpnbmsxqqon.supabase.co',key:'sb_publishable_MlWoRjVRBQn7FpPs4V76MA_bCvTeOPS'};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),N=v=>Number(v)||0;
 const fm=n=>N(n).toLocaleString('en-US',{maximumFractionDigits:2})+' ج';
-const IMG=p=>p?C.url+'/storage/v1/object/public/store/'+p.split('/').map(encodeURIComponent).join('/'):'';
+const R2PUB='https://pub-4d8f2bd12da64e539b8e96faf382af2c.r2.dev';
+const IMG=p=>!p?'':p.startsWith('r2:')?R2PUB+'/'+p.slice(3).split('/').map(encodeURIComponent).join('/'):C.url+'/storage/v1/object/public/store/'+p.split('/').map(encodeURIComponent).join('/');
 const Q=new URLSearchParams(location.search);const SLUG=(Q.get('s')||location.hash.replace('#','')||'').trim().toLowerCase();const TOK=Q.get('t');
 let S=null,IT=[],CAT='',QS='',CART={};
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}};
