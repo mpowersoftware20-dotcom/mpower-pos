@@ -130,6 +130,8 @@ body.glass{--gb1:#0ea5e9;--gb2:#10b981;--gb3:#6366f1;--gbg:linear-gradient(160de
 .adt img{width:100%;height:100%;object-fit:cover;display:block}
 .add2{position:absolute;bottom:9px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .add2 button{width:8px;height:8px;border-radius:8px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;transition:all .3s;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.cat.off{border-color:#f59e0b!important;color:#f59e0b}.cat.off.on{background:linear-gradient(135deg,#f59e0b,#ef4444)!important;border-color:transparent!important;color:#fff!important}
+.pr .im .sut{position:absolute;bottom:8px;right:8px;z-index:2;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .add2 button.on{width:22px;background:#fff}
 .ads+.hd{padding-top:10px}
 .mpg{display:flex;align-items:center;gap:12px;margin:22px 0 8px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,#f7dc8a 0%,#d4a43a 55%,#b8862a 100%);color:#2a1c02;box-shadow:0 10px 26px rgba(212,164,58,.28),inset 0 1px 0 rgba(255,255,255,.6);text-decoration:none}
@@ -165,6 +167,8 @@ async function boot(){
     S=r.store;IT=r.items||[];CART=ls('mps_cart_'+SLUG)||{};for(const k in CART)if(!IT.some(i=>i.id===k))delete CART[k];theme();draw();
     const last=ls('mps_ord_'+SLUG);if(last&&last.t&&Date.now()-last.at<3*864e5)setTimeout(()=>{const b=$('#lastO');if(b)b.style.display='';},300);
   }catch(e){msg('<div style="font-size:48px">📶</div><b>مفيش اتصال</b><small>اتأكد من النت وجرّب تاني</small><button class="big gh" style="max-width:220px" onclick="location.reload()">🔄 حاول تاني</button>');}}
+const SUT=d=>{const m=(new Date(d)-Date.now())/6e4;if(!(m>0))return'آخر فرصة';if(m<60)return'باقي '+Math.ceil(m)+' دقيقة';if(m<1440)return'باقي '+Math.ceil(m/60)+' ساعة';const k=Math.ceil(m/1440);return'باقي '+(k===1?'يوم':k===2?'يومين':k+' أيام');};
+const ISOFF=i=>N(i.old)>N(i.price),HASOFF=()=>IT.some(ISOFF);
 const cats=()=>[...new Set(IT.map(i=>i.cat).filter(Boolean))];
 const cnt=()=>Object.values(CART).reduce((s,q)=>s+q,0);
 const sub=()=>Object.entries(CART).reduce((s,[k,q])=>{const i=IT.find(x=>x.id===k);return s+(i?N(i.price)*q:0);},0);
@@ -172,7 +176,7 @@ function draw(){const C2=cats();
   const AD=(Array.isArray(S.ads)?S.ads:[]).filter(a=>a&&a.img).slice(0,10);
   $('#app').innerHTML=`${AD.length?`<div class="wrap ads"><div class="adv"><div class="adt" id="adT">${AD.map(a=>`<${a.cat?'a href="#" data-ac="'+esc(a.cat)+'"':'div'}><img src="${esc(IMG(a.img))}" alt="" ${AD.indexOf(a)?'loading="lazy"':''}></${a.cat?'a':'div'}>`).join('')}</div>${AD.length>1?`<div class="add2">${AD.map((a,k)=>`<button data-ai="${k}" class="${k?'':'on'}" aria-label="إعلان ${k+1}"></button>`).join('')}</div>`:''}</div></div>`:''}<div class="hd"><div class="wrap"><div class="lg">${S.logo?`<img src="${esc(IMG(S.logo))}" alt="">`:esc((S.name||'م').trim()[0])}</div><div style="flex:1;min-width:0"><h1>${esc(S.name)}</h1>${S.addr?`<small>📍 ${esc(S.addr)}</small>`:''}${S.hours?`<small>🕒 ${esc(S.hours)}</small>`:''}<span class="st ${S.open?'':'cl'}">${S.open?'🟢 بيستقبل طلبات':'🔴 مش بيستقبل طلبات دلوقتي'}</span></div></div></div>
   <div class="wrap"><div class="srch"><input id="q" type="search" placeholder="🔍 ابحث عن منتج..." value="${esc(QS)}" autocomplete="off"></div>
-  ${C2.length?`<div class="cats"><button class="cat ${CAT?'':'on'}" data-c="">الكل</button>${C2.map(c=>`<button class="cat ${CAT===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
+  ${C2.length||HASOFF()?`<div class="cats"><button class="cat ${CAT?'':'on'}" data-c="">الكل</button>${HASOFF()?`<button class="cat off ${CAT==='__off'?'on':''}" data-c="__off">🔥 العروض</button>`:''}${C2.map(c=>`<button class="cat ${CAT===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
   ${S.note?`<div class="note">📢 ${esc(S.note)}</div>`:''}
   <div id="lastO" class="note" style="display:none;background:#ecfdf3;border-color:#a6e9c3">📦 عندك طلب قريب — <a href="#" onclick="event.preventDefault();openLast()"><b>تابع حالته</b></a></div>
   <div class="grid" id="g"></div>
@@ -183,21 +187,21 @@ function draw(){const C2=cats();
   grid();bar();adRun(AD);}
 let ADI=0,ADT=null;
 function adRun(AD){clearInterval(ADT);ADI=0;const t=$('#adT');if(!t)return;
-  document.querySelectorAll('[data-ac]').forEach(a=>a.onclick=e=>{e.preventDefault();const c=a.dataset.ac;if(!cats().includes(c))return;CAT=c;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x.dataset.c===c));grid();const g=$('#g');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});});
+  document.querySelectorAll('[data-ac]').forEach(a=>a.onclick=e=>{e.preventDefault();const c=a.dataset.ac;if(c==='__off'?!HASOFF():!cats().includes(c))return;CAT=c;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x.dataset.c===c));grid();const g=$('#g');if(g)g.scrollIntoView({behavior:'smooth',block:'start'});});
   if(AD.length<2)return;const go=k=>{ADI=(k+AD.length)%AD.length;t.style.transform='translateX('+(ADI*100)+'%)';document.querySelectorAll('.add2 button').forEach((b,j)=>b.classList.toggle('on',j===ADI));};
   const start=()=>{clearInterval(ADT);ADT=setInterval(()=>{if(!document.hidden)go(ADI+1);},Math.max(2,Math.min(15,N(S.ads_sec)||4))*1000);};
   document.querySelectorAll('.add2 button').forEach(b=>b.onclick=()=>{go(N(b.dataset.ai));start();});
   let x0=null;t.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});t.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){go(ADI+(dx>0?1:-1));start();}},{passive:true});
   start();}
 const waN=p=>String(p||'').replace(/\D/g,'').replace(/^0/,'20');
-function grid(){const q=QS.trim().toLowerCase(),L=IT.filter(i=>(!CAT||i.cat===CAT)&&(!q||(i.name+' '+i.cat).toLowerCase().includes(q)));
-  GL=L;GN=0;$('#g').innerHTML=L.length?'':`<div class="empty" style="grid-column:1/-1">${IT.length?'مفيش منتجات بالاسم ده':'المحل لسه بيجهّز منتجاته 🙏'}</div>`;more();}
+function grid(){const q=QS.trim().toLowerCase(),L=IT.filter(i=>(!CAT||(CAT==='__off'?ISOFF(i):i.cat===CAT))&&(!q||(i.name+' '+i.cat).toLowerCase().includes(q)));
+  GL=L;GN=0;$('#g').innerHTML=L.length?'':`<div class="empty" style="grid-column:1/-1">${CAT==='__off'&&!QS.trim()?'مفيش عروض دلوقتي — تابعنا 🔥':IT.length?'مفيش منتجات بالاسم ده':'المحل لسه بيجهّز منتجاته 🙏'}</div>`;more();}
 let GL=[],GN=0,GIO=null;
 function more(){const g=$('#g');if(!g||GN>=GL.length)return;const k=GL.slice(GN,GN+30);GN+=k.length;const old=$('#gMore');if(old)old.remove();
   g.insertAdjacentHTML('beforeend',k.map(card).join('')+(GN<GL.length?'<div id="gMore" style="grid-column:1/-1;height:40px"></div>':''));
   const m=$('#gMore');if(m){if(!GIO&&'IntersectionObserver' in window)GIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more();},{rootMargin:'600px'});if(GIO)GIO.observe(m);else more();}}
 function card(i){const q=CART[i.id]||0,img=IMG(i.t||i.img),off=N(i.old)>N(i.price)?Math.round((1-N(i.price)/N(i.old))*100):0;
-  return`<div class="pr" id="p_${esc(i.id)}"><div class="im" onclick="det('${esc(i.id)}')">${img?`<img src="${esc(img)}" loading="lazy" decoding="async" alt="">`:'📦'}${off?`<span class="off">-${off}%</span>`:''}${i.a?'':'<div class="out">خلصان</div>'}</div>
+  return`<div class="pr" id="p_${esc(i.id)}"><div class="im" onclick="det('${esc(i.id)}')">${img?`<img src="${esc(img)}" loading="lazy" decoding="async" alt="">`:'📦'}${off?`<span class="off">-${off}%</span>`:''}${i.su?`<span class="sut">⏳ ${SUT(i.su)}</span>`:''}${i.a?'':'<div class="out">خلصان</div>'}</div>
   <div class="bd"><div class="nm">${esc(i.name)}</div><div class="pc">${fm(i.price)}${off?`<s>${fm(i.old)}</s>`:''}</div>${ctl(i,q)}</div></div>`;}
 function ctl(i,q){if(!i.a)return'<button class="add" disabled>خلصان</button>';if(!S.open)return'<button class="add" disabled>مقفول دلوقتي</button>';
   return q?`<div class="qt"><button onclick="inc('${esc(i.id)}',1)">+</button><b>${q}</b><button onclick="inc('${esc(i.id)}',-1)">−</button></div>`:`<button class="add" onclick="inc('${esc(i.id)}',1)">🛒 أضف</button>`;}
