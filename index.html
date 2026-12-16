@@ -3960,7 +3960,7 @@ function mpLockPage(){const s=mpState(),pg=CUR;const nm=(NAV.find(n=>n[0]===pg)|
   view().innerHTML=`<div class="card" style="max-width:520px;margin:30px auto;text-align:center"><div style="font-size:58px">🔒</div><h2>${esc(nm)} في نسخة إمباور جولد</h2>
    <p class="muted" style="margin:8px 0 16px;line-height:1.9">التقارير، العملاء، الخزينة، تحليل الفواتير، طباعة الباركود، حركة الصنف... كله بيتفتح مع إمباور جولد.</p>
    <a class="btn gold full" href="#gold" style="text-decoration:none;justify-content:center">⭐ اعرف أكتر عن إمباور جولد</a><a class="btn ghost full" href="#home" style="margin-top:8px;text-decoration:none;justify-content:center">رجوع</a></div>`;}
-const MP_ED='mobile';const MP_VER='9.9';
+const MP_ED='mobile';const MP_VER='9.5';
 const MP_PKGS=()=>MP_ED==='pc'?[['💻','نسخة الكمبيوتر',1500,'جهاز كمبيوتر واحد'],['💻📱','كمبيوتر + موبايل',2000,'الكمبيوتر والموبايل على نفس الداتا ومتزامنين']]:[['📱','نسخة الموبايل',1500,'موبايل واحد'],['📱💻','موبايل + كمبيوتر',2000,'الموبايل والكمبيوتر على نفس الداتا ومتزامنين']];
 function mpWaBuy(k){const l=MP.lic||{},pk=MP_PKGS()[k||0];return'https://wa.me/'+MPC.wa+'?text='+encodeURIComponent(`السلام عليكم 👋\nعايز أشتري ⭐ إمباور جولد — ${pk[1]} (${pk[2]} ج)\n🏪 المحل: ${l.shop||S.set.shop||''}\n📧 الإيميل: ${l.email||MP.sess?.email||''}\n📱 الموبايل: ${l.phone||S.set.phone||''}`);}
 function pgGold(){const s=mpState();if(s==='renew')return mpLockPage();
