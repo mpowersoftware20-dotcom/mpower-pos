@@ -1130,6 +1130,28 @@ body.glass .side{background:var(--gc2);backdrop-filter:blur(22px) saturate(180%)
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ===== ثيم المناسبات للمتجر (من السيرفر) ===== */
+.st-fx{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.st-fx i{position:absolute;top:-22px;animation:stfall linear infinite}
+@keyframes stfall{0%{transform:translateY(-22px) translateX(0) rotate(0)}100%{transform:translateY(103vh) translateX(20px) rotate(360deg)}}
+.st-ban{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;pointer-events:none;font-weight:800;font-size:14px;padding:8px 18px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.3);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.st-ny .st-ban{background:linear-gradient(120deg,#0e2d52,#2a6aa0);color:#eaf4ff}
+.st-rm .st-ban{background:linear-gradient(120deg,#4a1f7a,#b4852b);color:#fff}
+.st-splash{position:fixed;inset:0;z-index:99990;pointer-events:none;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:stout .7s ease-in 2.4s forwards}
+.st-splash.ny{background:radial-gradient(ellipse at 50% 40%,rgba(14,45,82,.96),rgba(6,15,34,.97))}
+.st-splash.rm{background:radial-gradient(ellipse at 50% 40%,rgba(74,31,122,.96),rgba(20,10,36,.97))}
+@keyframes stout{to{opacity:0;visibility:hidden}}
+.st-splash .big{opacity:0;transform:scale(.2);animation:styr 2.4s ease-out forwards;font-weight:900;letter-spacing:3px}
+.st-splash.ny .big{font-size:min(28vw,220px);background:linear-gradient(#fff 30%,#bfe0ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4)) drop-shadow(0 0 26px rgba(130,195,255,.8))}
+.st-splash.rm .big{font-size:min(30vw,200px);filter:drop-shadow(0 0 28px rgba(255,216,107,.85))}
+@keyframes styr{0%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1.1)}34%{transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+.st-splash .msg{font-weight:900;font-size:clamp(17px,4.6vw,27px);text-align:center;opacity:0;animation:stmsg 2.4s ease-out .3s forwards;padding:0 16px}
+.st-splash.ny .msg{color:#ffe08a;text-shadow:0 0 16px rgba(255,210,100,.7)}
+.st-splash.rm .msg{color:#ffd86b;text-shadow:0 0 16px rgba(255,216,107,.7)}
+@keyframes stmsg{0%,14%{opacity:0;transform:translateY(12px)}34%{opacity:1;transform:translateY(0)}100%{opacity:1}}
+.st-splash .pc{position:absolute;width:10px;height:15px;border-radius:2px;opacity:0;animation:stburst 1.9s cubic-bezier(.15,.7,.35,1) forwards}
+@keyframes stburst{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
 </style>
 </head>
 <body class="glass">
@@ -2487,8 +2509,24 @@ window.setCat=setCat;
 window.copyTxt=copyTxt;
 window.toggleDrawer=toggleDrawer;
 
+/* ===== ثيم المناسبات (من السيرفر) ===== */
+async function storeTheme(){let des='none';try{const r=await rpc('mp_theme_get',{p_app:'store'});des=(r&&r.design)||'none';}catch(e){}
+  if(des==='none'||window.TOK)return;const ny=des==='ny2027';document.body.classList.add(ny?'st-ny':'st-rm');
+  const fx=document.createElement('div');fx.className='st-fx';let h='';const fl=ny?['❄','❅','✦']:['✦','✧','★'],col=ny?'#eaf4ff':'#ffd86b';
+  for(let i=0;i<32;i++){const z=(9+Math.random()*14).toFixed(0);h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;color:'+col+';font-size:'+z+'px;opacity:'+(.35+Math.random()*.5).toFixed(2)+';animation-duration:'+(7+Math.random()*8).toFixed(1)+'s;animation-delay:-'+(Math.random()*12).toFixed(1)+'s">'+fl[i%3]+'</i>';}
+  fx.innerHTML=h;document.body.appendChild(fx);
+  const bn=document.createElement('div');bn.className='st-ban';bn.textContent=ny?'🎉 كل سنة وانتم طيبين · سنة سعيدة 2027':'🌙 رمضان كريم · كل عام وانتم بخير';document.body.appendChild(bn);
+  try{if(sessionStorage.getItem('mps_thg')!==des){sessionStorage.setItem('mps_thg',des);setTimeout(()=>stSplash(des),400);}}catch(e){}}
+function stSplash(des){const ny=des==='ny2027';const b=document.createElement('div');b.className='st-splash '+(ny?'ny':'rm');
+  const big=ny?'<div class="big">2027</div>':'<div class="big">🌙</div>';
+  const msg=ny?'🎉 سنة سعيدة 2027':'🌙 رمضان كريم';
+  let h=big+'<div class="msg">'+msg+'</div>';const cols=ny?['#fff','#bfe0ff','#ffd886','#9ec8ff']:['#ffd86b','#ffe8a0','#f0b429','#fff3cf'];
+  const W=innerWidth,H=innerHeight;
+  for(let g=0;g<2;g++){const ox=g?W-24:24,oy=H-16;for(let i=0;i<44;i++){const ang=(g?210:-30)+(Math.random()*120-60),dist=150+Math.random()*(Math.max(W,H)*0.55),rad=ang*Math.PI/180;const x=Math.cos(rad)*dist,y=-Math.abs(Math.sin(rad)*dist)+Math.random()*110;h+='<i class="pc" style="left:'+ox+'px;top:'+oy+'px;background:'+cols[i%4]+';--x:'+x.toFixed(0)+'px;--y:'+y.toFixed(0)+'px;--r:'+(Math.random()*900-450).toFixed(0)+'deg;animation-delay:'+(.15+Math.random()*.3).toFixed(2)+'s"></i>';}}
+  b.innerHTML=h;document.body.appendChild(b);setTimeout(()=>b.remove(),3300);}
 applyLt();
 boot();
+storeTheme();
 })();
 </script>
 </body>
