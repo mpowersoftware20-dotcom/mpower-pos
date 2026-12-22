@@ -2398,8 +2398,8 @@ function go(){
 // ================= الرئيسية =================
 const HOME_BOX=['مبيعات اليوم','فواتير اليوم','عدد الأصناف','أصناف ناقصة','مديونيات العملاء','مستحقات الموردين','رصيد الخزينة','آخر الفواتير'];
 function homeHid(k){const h=(S.set&&S.set.homeHide)||{};if(!h[k])return false;return S.set.homeHideAll===true||!!CU();}
-function homePrivOK(k){const p=(S.set.homePriv||{})[k];if(!p||!p.m||p.m==='all')return true;const cu=CU();if(!cu)return true;const uid=cu.id,list=p.u||[];if(p.m==='mgr')return false;if(p.m==='only')return list.includes(uid);if(p.m==='hide')return !list.includes(uid);return true;}
-function privCard(){const users=(S.set.users||[]).filter(u=>u.active!==false);const P=S.set.homePriv||{};const modeOpts=[['all','ظاهر للكل'],['only','ظاهر لموظفين محددين بس'],['hide','مخفي عن موظفين محددين'],['mgr','المدير بس']];
+function homePrivOK(k){const p=(S.set.homePriv||{})[k];if(!p||!p.m||p.m==='all')return true;if(p.m==='none')return false;const cu=CU();if(!cu)return true;const uid=cu.id,list=p.u||[];if(p.m==='mgr')return false;if(p.m==='only')return list.includes(uid);if(p.m==='hide')return !list.includes(uid);return true;}
+function privCard(){const users=(S.set.users||[]).filter(u=>u.active!==false);const P=S.set.homePriv||{};const modeOpts=[['all','ظاهر للكل'],['only','ظاهر لموظفين محددين بس'],['hide','مخفي عن موظفين محددين'],['mgr','المدير بس'],['none','مخفي عن الكل (أنا كمان)']];
  return `<div class="sec-t">🏠 عناصر الرئيسية</div>
  <div class="note" style="margin:0 0 10px">اتحكّم كل عنصر في الشاشة الرئيسية يظهر لمين. <b>المدير بيشوف كل حاجة دايماً</b> — الإعدادات دي بتسري على الموظفين بس.</div>
  ${HOME_BOX.map(k=>{const p=P[k]||{m:'all',u:[]};const cm=p.m||'all';return `<div style="border:1px solid var(--line,#e5e9f0);border-radius:10px;margin:0 0 8px;padding:10px">
@@ -2407,7 +2407,7 @@ function privCard(){const users=(S.set.users||[]).filter(u=>u.active!==false);co
    <select class="inp" style="max-width:230px" onchange="privMode('${k}',this.value)">${modeOpts.map(o=>`<option value="${o[0]}" ${cm===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
    ${(cm==='only'||cm==='hide')?`<div class="note" style="margin:8px 0 4px">${cm==='only'?'هيظهر للموظفين دول بس:':'هيتخفى عن الموظفين دول:'}</div><div class="form">${users.length?users.map(u=>`<div><label><input type="checkbox" class="chk" ${(p.u||[]).includes(u.id)?'checked':''} onchange="privUser('${k}','${u.id}',this.checked)"> ${esc(u.name||u.u)}</label></div>`).join(''):'<div class="note">لسه مفيش موظفين — ضيفهم من «المستخدمين والصلاحيات».</div>'}</div>`:''}
  </div>`;}).join('')}`;}
-async function privMode(k,m){const P=Object.assign({},S.set.homePriv||{});const cur=Object.assign({m:'all',u:[]},P[k]||{});cur.m=m;if(m==='all'||m==='mgr')cur.u=[];P[k]=cur;S.set.homePriv=P;await saveSet();audit('edit','الإعدادات','خصوصية الرئيسية — '+k);pgSet('priv');}
+async function privMode(k,m){const P=Object.assign({},S.set.homePriv||{});const cur=Object.assign({m:'all',u:[]},P[k]||{});cur.m=m;if(m==='all'||m==='mgr'||m==='none')cur.u=[];P[k]=cur;S.set.homePriv=P;await saveSet();audit('edit','الإعدادات','خصوصية الرئيسية — '+k);pgSet('priv');}
 async function privUser(k,uid,on){const P=Object.assign({},S.set.homePriv||{});const cur=Object.assign({m:'all',u:[]},P[k]||{});cur.u=(cur.u||[]).slice();if(on){if(!cur.u.includes(uid))cur.u.push(uid);}else cur.u=cur.u.filter(x=>x!==uid);P[k]=cur;S.set.homePriv=P;await saveSet();}
 function homeCard(){const h=S.set.homeHide||{};return `<div class="sec-t">🏠 مربعات الشاشة الرئيسية</div><div class="note" style="margin:0 0 8px">شيل العلامة من أي مربع عشان يختفي من الشاشة الرئيسية بس — الصفحة نفسها والأرقام جواها بتفضل شغالة عادي.</div>
  <div class="form">${HOME_BOX.map(k=>`<div><label><input type="checkbox" class="chk" ${h[k]?'':'checked'} onchange="homeSet('${k}',!this.checked)"> ${k}</label></div>`).join('')}
@@ -4265,7 +4265,7 @@ window.mpDeskBackup=()=>{try{if(MP_VIEW||!BOOTED)return null;return JSON.stringi
 const mpEdP=()=>mpNative()?MP_ED:'web:'+MP_ED;
 // ===== المميزات الحصرية (بتتفعّل لكل عميل من الإدارة) =====
 const MP_FEATS={vip_theme:'👑 الثيم الذهبي'}; // key: 'اسم الميزة' — بتتضاف هنا مع كل ميزة حصرية جديدة
-const mpFeat=k=>!!(MP.lic&&MP.lic.features&&MP.lic.features[k]);const MP_VER='11.7';try{document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('mpVerLbl');if(e)e.textContent=MP_VER;});const e0=document.getElementById('mpVerLbl');if(e0)e0.textContent=MP_VER;}catch(e){}
+const mpFeat=k=>!!(MP.lic&&MP.lic.features&&MP.lic.features[k]);const MP_VER='11.8';try{document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('mpVerLbl');if(e)e.textContent=MP_VER;});const e0=document.getElementById('mpVerLbl');if(e0)e0.textContent=MP_VER;}catch(e){}
 const MP_PKGS=()=>MP_ED==='pc'?[['💻','نسخة الكمبيوتر',1500,'جهاز كمبيوتر واحد'],['💻📱','كمبيوتر + موبايل',2000,'الكمبيوتر والموبايل على نفس الداتا ومتزامنين']]:[['📱','نسخة الموبايل',1500,'موبايل واحد'],['📱💻','موبايل + كمبيوتر',2000,'الموبايل والكمبيوتر على نفس الداتا ومتزامنين']];
 function mpWaBuy(k){const l=MP.lic||{},pk=MP_PKGS()[k||0];return'https://wa.me/'+MPC.wa+'?text='+encodeURIComponent(`السلام عليكم 👋\nعايز أشتري ⭐ إمباور جولد — ${pk[1]} (${pk[2]} ج)\n🏪 المحل: ${l.shop||S.set.shop||''}\n📧 الإيميل: ${l.email||MP.sess?.email||''}\n📱 الموبايل: ${l.phone||S.set.phone||''}`);}
 function pgGold(){const s=mpState();if(s==='renew')return mpLockPage();
