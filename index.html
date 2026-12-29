@@ -4730,14 +4730,14 @@ async function webIcoUp(f){const k=WEB.icoK;if(!f||!k||!/^image\//.test(f.type))
     if(WEB.ico[k]&&!WEB.icoPrev[k])WEB.icoDel.push(WEB.ico[k]);WEB.ico[k]=path;WEB.icoPrev[k]=URL.createObjectURL(sm);webIco();toast('✅ اترفعت — دوس «حفظ صور الأقسام»');}catch(e){toast(WERR(e),4500);}}
 function webIcoDel(k){if(WEB.ico[k]&&!WEB.icoPrev[k])WEB.icoDel.push(WEB.ico[k]);delete WEB.ico[k];delete WEB.icoPrev[k];webIco();}
 async function webIcoSave(){if(!(WEB.me.store&&WEB.me.store.name))return toast('احفظ بيانات المحل الأول');
-  try{toast('⏳ بيحفظ...');const r=await mpRpc('mp_store_save',{p:{cat_ico:WEB.ico}});
+  try{toast('⏳ بيحفظ...');const r=await mpRpc('mp_store_save',{p:{slug:(WEB.me.store&&WEB.me.store.slug)||'',cat_ico:WEB.ico}});
     if(r&&r.store&&(r.store.cat_ico==null))return toast('⚠️ لازم تشغّل تحديث المتجر (SQL) في Supabase الأول',6000);
     WEB.me.store=r.store;if(WEB.icoDel.length)webFileDel(WEB.icoDel);WEB.icoDel=[];WEB.icoPrev={};toast('✅ صور الأقسام اتحفظت');}catch(e){toast(WERR(e),4500);}}
 async function webAdAdd(F){F=[...(F||[])].filter(f=>/^image\//.test(f.type));if(!F.length)return;if(WEB.ads.length+F.length>10)return toast('أقصى حاجة 10 بانرات');
   try{for(const f of F){toast('⏳ بيرفع البانر...');const sm=await webShrink(f,1400,.85);const path=await webUp(MP.sess.uid+'/ad-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)+(sm.type==='image/webp'?'.webp':'.jpg'),sm);WEB.ads.push({img:path,cat:'',prev:URL.createObjectURL(sm),neu:1});}
     webAds();toast('✅ اترفع — دوس «حفظ المساحة الإعلانية»');}catch(e){toast(WERR(e),4500);}}
 async function webAdSave(){if(!(WEB.me.store&&WEB.me.store.name))return toast('احفظ بيانات المحل الأول');
-  try{toast('⏳ بيحفظ...');const ads=WEB.ads.map(x=>({img:x.img,cat:x.cat||''}));const r=await mpRpc('mp_store_save',{p:{ads,ads_sec:N(val('wsAdS'))||4}});
+  try{toast('⏳ بيحفظ...');const ads=WEB.ads.map(x=>({img:x.img,cat:x.cat||''}));const r=await mpRpc('mp_store_save',{p:{slug:(WEB.me.store&&WEB.me.store.slug)||'',ads,ads_sec:N(val('wsAdS'))||4}});
     if(r&&r.store&&!Array.isArray(r.store.ads))return toast('⚠️ لازم تشغّل تحديث المتجر (SQL) في Supabase الأول',6000);
     WEB.me.store=r.store;if(WEB.adDel.length)webFileDel(WEB.adDel);WEB.adDel=[];WEB.ads.forEach(x=>{delete x.prev;delete x.neu;});toast('✅ المساحة الإعلانية اتحفظت');}catch(e){toast(WERR(e),4500);}}
 function webQR(){const L=webLink();if(!L)return;const s=WEB.me.store,q='https://api.qrserver.com/v1/create-qr-code/?size=600x600&margin=10&data='+encodeURIComponent(L);
